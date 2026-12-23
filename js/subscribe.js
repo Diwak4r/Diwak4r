@@ -17,6 +17,7 @@
     var panel = null;
     var opener = null;
     var autoDone = false;
+    var resetTimer = null;
 
     function loadStyles() {
         if (!script) return;
@@ -66,12 +67,18 @@
 
     function close(remember) {
         if (!panel) return;
+        clearTimeout(resetTimer);
+        resetTimer = null;
         panel.remove();
         panel = null;
         document.removeEventListener("keydown", onKey);
         if (remember) writeState("dismissed");
         if (opener) { opener.focus(); opener = null; }
     }
+
+    document.addEventListener("diwakar:banner-open", function (event) {
+        if (event.detail && event.detail.who !== "subscribe") close(false);
+    });
 
     function onKey(event) {
         if (event.key === "Escape") close(true);
@@ -87,6 +94,7 @@
             if (fromUser) panel.querySelector("input[name=name]").focus();
             return;
         }
+        document.dispatchEvent(new CustomEvent("diwakar:banner-open", { detail: { who: "subscribe" } }));
         autoDone = true;
 
         var nameInput = el("input", { type: "text", name: "name", required: "", maxlength: "100", autocomplete: "name" });
@@ -124,50 +132,107 @@
         submit.disabled = true;
         setStatus(status, "Loading the human check.", "info");
 
-        loadTurnstile().then(function () {
-            if (!panel) return;
-            widgetId = window.turnstile.render(check, {
-                sitekey: SITEKEY,
-                theme: "auto",
-                appearance: "interaction-only", // stays invisible unless Cloudflare needs a click
-                callback: function (t) { token = t; submit.disabled = false; setStatus(status, "", "info"); },
-                "expired-callback": function () { token = ""; submit.disabled = true; },
-                "error-callback": function () { token = ""; setStatus(status, "The human check failed. Reload the page and try again.", "error"); },
+        var initialWait = setTimeout(function () {
+            if (panel && !token) {
+                submit.disabled = false;
+                setStatus(status, "Complete the human check or click Notify me to retry.", "info");
+            }
+        }, 5000);
+
+        function renderTurnstile() {
+            return loadTurnstile().then(function () {
+                if (!panel) return;
+                widgetId = window.turnstile.render(check, {
+                    sitekey: SITEKEY,
+                    theme: "auto",
+                    appearance: "interaction-only", // stays invisible unless Cloudflare needs a click
+                    callback: function (t) {
+                        clearTimeout(initialWait);
+                        clearTimeout(resetTimer);
+                        token = t;
+                        submit.disabled = false;
+                        if (status.getAttribute("data-kind") !== "error") {
+                            setStatus(status, "", "info");
+                        }
+                    },
+                    "expired-callback": function () {
+                        token = "";
+                        resetCheck();
+                    },
+                    "error-callback": function () {
+                        clearTimeout(initialWait);
+                        clearTimeout(resetTimer);
+                        token = "";
+                        submit.disabled = false;
+                        setStatus(status, "The human check failed. Click Notify me to try again.", "error");
+                    },
+                });
+            }).catch(function () {
+                clearTimeout(initialWait);
+                submit.disabled = false;
+                setStatus(status, "The human check could not load. Click Notify me to retry.", "error");
             });
-        }).catch(function () {
-            setStatus(status, "The human check could not load. Try again later.", "error");
+        }
+
+        renderTurnstile();
+
+        [nameInput, emailInput].forEach(function (inp) {
+            inp.addEventListener("input", function () {
+                if (status.getAttribute("data-kind") === "error") {
+                    setStatus(status, "", "info");
+                }
+            });
         });
 
         form.addEventListener("submit", function (event) {
             event.preventDefault();
             var name = nameInput.value.trim();
             var email = emailInput.value.trim();
-            if (!name) { setStatus(status, "Please write your name.", "error"); nameInput.focus(); return; }
+            if (name.length < 1) { setStatus(status, "Please write your name.", "error"); nameInput.focus(); return; }
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setStatus(status, "That email does not look right.", "error"); emailInput.focus(); return; }
-            if (!token) { setStatus(status, "Wait for the human check to finish.", "error"); return; }
+            if (!token) {
+                setStatus(status, "Completing the human check. Please wait or try again.", "error");
+                if (widgetId === null) renderTurnstile();
+                else resetCheck();
+                return;
+            }
 
             submit.disabled = true;
             setStatus(status, "Sending.", "info");
+            var controller = typeof AbortController === "function" ? new AbortController() : null;
+            var reqTimer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
             fetch(ENDPOINT, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ name: name, email: email, website: trap.value, source: location.pathname, turnstile: token }),
+                signal: controller ? controller.signal : undefined,
             }).then(function (res) {
+                if (reqTimer) clearTimeout(reqTimer);
                 if (res.ok) return showThanks(name);
                 var message = res.status === 429
                     ? "Too many tries from this network. Please try again in an hour."
                     : "That did not go through. Please try again.";
                 setStatus(status, message, "error");
                 resetCheck();
-            }).catch(function () {
-                setStatus(status, "No connection. Please try again.", "error");
+            }).catch(function (err) {
+                if (reqTimer) clearTimeout(reqTimer);
+                var msg = err && err.name === "AbortError"
+                    ? "Request timed out. Please try again."
+                    : "No connection. Please try again.";
+                setStatus(status, msg, "error");
                 resetCheck();
             });
         });
 
         function resetCheck() {
             token = "";
-            if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
+            clearTimeout(resetTimer);
+            try {
+                if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
+            } catch (e) { /* widget may not be resettable */ }
+            resetTimer = setTimeout(function () {
+                if (panel) submit.disabled = false;
+            }, 1500);
         }
 
         function showThanks(name) {
@@ -204,12 +269,17 @@
     }
 
     function addFooterLink() {
-        var box = document.querySelector(".footer .container");
+        var box = document.querySelector(".footer .footer-meta") || document.querySelector(".footer .container");
         if (!box) return;
         var button = el("button", { type: "button", class: "sub-footer-link", text: "Get new posts by email" });
         button.addEventListener("click", function () { open(true); });
         box.appendChild(el("p", { class: "sub-footer-line" }, [button]));
     }
+
+    window.diwakarSubscribe = {
+        open: function () { open(true); },
+        close: close,
+    };
 
     function scheduleAuto() {
         if (!mayAutoOpen()) return;

@@ -53,13 +53,24 @@ export default function SpotifyApp() {
   const nowLabel = mode === "full" ? "" : ` · ${track.clips[mode].label}`;
 
   useEffect(() => {
-    const stored = localStorage.getItem(VOLUME_KEY);
-    if (stored !== null) setVolume(Number(stored));
+    try {
+      const stored = localStorage.getItem(VOLUME_KEY);
+      if (stored !== null) {
+        const v = Number(stored);
+        if (Number.isFinite(v) && v >= 0 && v <= 1) setVolume(v);
+      }
+    } catch {
+      // Storage unavailable.
+    }
   }, []);
 
   useEffect(() => {
     if (audioRef.current) audioRef.current.volume = volume;
-    localStorage.setItem(VOLUME_KEY, String(volume));
+    try {
+      localStorage.setItem(VOLUME_KEY, String(volume));
+    } catch {
+      // Storage unavailable.
+    }
   }, [volume]);
 
   useEffect(() => {

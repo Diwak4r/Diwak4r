@@ -5,21 +5,21 @@ import { PaperPlaneTilt, Smiley, UserCircle } from "@phosphor-icons/react";
 import { useWindows } from "@/lib/store";
 
 const BOT: Record<string, string[]> = {
-  hi: ["Hey! I'm Diwakar. What brings you here? 👋"],
-  hey: ["Hey! I'm Diwakar. What brings you here? 👋"],
-  hello: ["Hey! I'm Diwakar. What brings you here? 👋"],
+  hi: ["Hey! I'm Diwakar. What brings you here?"],
+  hey: ["Hey! I'm Diwakar. What brings you here?"],
+  hello: ["Hey! I'm Diwakar. What brings you here?"],
   projects: ["I built Nepal AI Gateway, a free AI API for developers in Nepal, no card needed. I also build 3D worlds to test new AI models. Open 3D Worlds on the desktop and step inside one!"],
-  work: ["Right now I'm a Growth Intern at Springbase AI. Before that I was at The Mindsnack, doing SEO and AEO. Projects are in the dock if you want to see what I build."],
+  work: ["Right now I work at Springbase AI as a Product Experience QA, product tester, and alpha tester. I test AI products, LLM apps, agents, and workflows, then report bugs, unclear steps, and product gaps. Before this I worked at The Mindsnack, doing SEO and AEO. Projects are in the dock if you want to see what I build."],
   hire: ["Want to work together? The best way is email: diwak4r.comp@gmail.com. I'm open to AI roles, in Nepal or remote."],
-  job: ["Want to work together? The best way is email: diwak4r.comp@gmail.com. I'm open to AI roles — Nepal companies first, then remote."],
+  job: ["Want to work together? The best way is email: diwak4r.comp@gmail.com. I'm open to AI roles, in Nepal or remote."],
   social: ["GitHub: @Diwak4r, LinkedIn: /in/diwak4r/, X: @Norwakar, Instagram: @diwak4r. I'm everywhere."],
   socials: ["GitHub: @Diwak4r, LinkedIn: /in/diwak4r/, X: @Norwakar, Instagram: @diwak4r. I'm everywhere."],
-  skills: ["HTML, CSS & JS, Three.js, React & Next.js, Cloudflare Workers, testing new models, building with coding agents, SEO & AEO. I learn by building things."],
-  about: ["BIT student in Kathmandu and Growth Intern at Springbase AI. I test new AI models by building things with them, and I share them on X."],
-  who: ["BIT student in Kathmandu and Growth Intern at Springbase AI. I test new AI models by building things with them, and I share them on X."],
-  thanks: ["Anytime! ✌️"],
-  ok: ["👌"],
-  bye: ["Later! ✌️ If you want to reach me for real, the email button is right there →"],
+  skills: ["AI product and model testing, LLM APIs, agent workflows, JavaScript, React, Next.js, Three.js, Cloudflare Workers, Supabase, SEO and AI search. I learn by building things."],
+  about: ["BIT student in Kathmandu. I work at Springbase AI as a Product Experience QA, product tester, and alpha tester. I test new AI models by building things with them, and I share what I learn on X."],
+  who: ["BIT student in Kathmandu. I work at Springbase AI as a Product Experience QA, product tester, and alpha tester. I test new AI models by building things with them, and I share what I learn on X."],
+  thanks: ["Anytime!"],
+  ok: [""],
+  bye: ["Later! If you want to reach me for real, the email button is right there →"],
 };
 
 const chips = ["projects", "hire", "socials", "skills", "about"];
@@ -29,12 +29,12 @@ function reply(text: string): string {
   for (const [key, replies] of Object.entries(BOT)) {
     if (lower.includes(key)) return replies[Math.floor(Math.random() * replies.length)];
   }
-  return "👋 Try asking about projects, hiring, skills, socials, or who I am!";
+  return " Try asking about projects, hiring, skills, socials, or who I am!";
 }
 
 export default function WhatsAppApp() {
   const [msgs, setMsgs] = useState<{ from: "user" | "bot"; text: string }[]>([
-    { from: "bot", text: "Hey! This is Diwakar. Ask me anything about my work, socials, or skills. I'm a bot, but the real me is one email away. 👇" },
+    { from: "bot", text: "Hey! This is Diwakar. Ask me anything about my work, socials, or skills. I'm a bot, but the real me is one email away." },
   ]);
   const [input, setInput] = useState("");
   const endRef = useRef<HTMLDivElement>(null);

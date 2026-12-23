@@ -45,7 +45,11 @@ export default function WeatherApp() {
           daily: j.daily.time.map((t: string, i: number) => ({ date: t, hi: Math.round(j.daily.temperature_2m_max[i]), lo: Math.round(j.daily.temperature_2m_min[i]), code: j.daily.weather_code[i] })),
           cachedAt: Date.now(),
         };
-        localStorage.setItem(CACHE_KEY, JSON.stringify(wx));
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify(wx));
+        } catch {
+          // Storage unavailable or full; forecast still displays.
+        }
         setData(wx); setLoading(false); setErr(false);
       }).catch(() => { if (!cached) setErr(true); setLoading(false); });
   }, [wifiOn]);
@@ -78,7 +82,7 @@ export default function WeatherApp() {
         <div className="flex justify-between text-center">
           {data.daily.slice(0, 7).map((d, i) => (
             <div key={d.date} className="flex min-w-0 flex-1 flex-col items-center gap-1">
-              <span className="text-[11px] font-medium text-white/60">{i === 0 ? "Today" : weekdays[new Date(d.date).getDay()]}</span>
+              <span className="text-[11px] font-medium text-white/60">{i === 0 ? "Today" : weekdays[new Date(d.date).getUTCDay()]}</span>
               <span className="text-[22px]">{d.code <= 3 ? <Sun size={20} weight="fill" /> : d.code <= 48 ? <Cloud size={20} weight="fill" /> : d.code <= 67 ? <CloudRain size={20} weight="fill" /> : <CloudSnow size={20} weight="fill" />}</span>
               <span className="text-[12px] tabular-nums font-semibold text-white/90">{d.hi}&deg;</span>
               <span className="text-[11px] tabular-nums text-white/45">{d.lo}&deg;</span>

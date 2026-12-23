@@ -11,7 +11,7 @@ Collects name and email from the subscribe panel on `www.diwakaryadav.com.np` an
 The admin token is in `worker/.admin-token` (git-ignored). From this folder:
 
 ```bash
-# JSON
+# JSON (paginated: ?limit=200&offset=0, max limit 1000)
 curl -H "Authorization: Bearer $(cat .admin-token)" https://subscribe.diwakaryadav.com.np/subscribers
 
 # CSV, newest first, active subscribers only

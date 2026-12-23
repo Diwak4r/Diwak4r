@@ -115,6 +115,9 @@ export default function CodeApp({ fileId }: { fileId?: string }) {
   const [output, setOutput] = useState<string[] | null>(null);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [nameDraft, setNameDraft] = useState("");
+  const [explorerOpen, setExplorerOpen] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 640 : true,
+  );
   const editRef = useRef<HTMLTextAreaElement>(null);
   const lineRef = useRef<HTMLPreElement>(null);
   const hlRef = useRef<HTMLPreElement>(null);
@@ -182,85 +185,97 @@ export default function CodeApp({ fileId }: { fileId?: string }) {
   const highlighted = useMemo(() => highlight(source), [source]);
 
   return (
-    <div className="flex h-full flex-col bg-[#1e1e1e] text-[#cccccc]">
-      <div className="flex min-h-0 flex-1">
+    <div className="@container flex h-full flex-col bg-[#1e1e1e] text-[#cccccc]">
+      <div className="relative flex min-h-0 flex-1">
         {/* Activity bar */}
-        <div className="flex w-12 shrink-0 flex-col items-center justify-between bg-[#333333] py-1">
+        <div className="flex w-10 shrink-0 flex-col items-center justify-between bg-[#333333] py-1 @md:w-12">
           <div className="flex flex-col">
-            <ActivityBtn active label="Explorer"><FilesIcon size={22} /></ActivityBtn>
-            <ActivityBtn label="Search"><MagnifyingGlass size={22} /></ActivityBtn>
-            <ActivityBtn label="Source Control"><GitMerge size={22} /></ActivityBtn>
-            <ActivityBtn label="Run" onClick={run}><Play size={22} /></ActivityBtn>
+            <ActivityBtn
+              active={explorerOpen}
+              label="Toggle Explorer"
+              onClick={() => setExplorerOpen((v) => !v)}
+            >
+              <FilesIcon size={20} />
+            </ActivityBtn>
+            <ActivityBtn label="Search"><MagnifyingGlass size={20} /></ActivityBtn>
+            <ActivityBtn label="Source Control"><GitMerge size={20} /></ActivityBtn>
+            <ActivityBtn label="Run" onClick={run}><Play size={20} /></ActivityBtn>
           </div>
           <div className="flex flex-col">
-            <ActivityBtn label="Accounts"><Circle size={22} weight="fill" /></ActivityBtn>
-            <ActivityBtn label="Manage"><GearIcon size={22} /></ActivityBtn>
+            <ActivityBtn label="Accounts"><Circle size={20} weight="fill" /></ActivityBtn>
+            <ActivityBtn label="Manage"><GearIcon size={20} /></ActivityBtn>
           </div>
         </div>
 
-        {/* Explorer */}
-        <div className="flex w-52 shrink-0 flex-col bg-[#252526] text-[13px]">
-          <div className="flex items-center justify-between px-4 py-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#858585]">Explorer</p>
-            <button
-              onClick={newFile}
-              aria-label="New file"
-              className="rounded p-0.5 text-[#858585] hover:bg-[#3a3a3a] hover:text-white"
-            >
-              <FilePlus size={15} />
-            </button>
-          </div>
-          <div className="min-h-0 flex-1 px-2">
-            <p className="flex items-center gap-1 px-2 py-1 font-semibold text-[#cccccc]">▾ DIWAKAR-OS</p>
-            <div className="os-scroll overflow-y-auto">
-              {myFiles.map((f) => (
-                <div
-                  key={f.id}
-                  className={`group flex w-full items-center gap-1.5 rounded px-2 py-[3px] ${
-                    tab === f.id ? "bg-[#37373d] text-white" : "text-[#cccccc] hover:bg-[#2a2d2e]"
-                  }`}
-                >
-                  {renamingId === f.id ? (
-                    <input
-                      autoFocus
-                      value={nameDraft}
-                      onChange={(e) => setNameDraft(e.target.value)}
-                      onBlur={commitRename}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") commitRename();
-                        if (e.key === "Escape") setRenamingId(null);
-                      }}
-                      className="min-w-0 flex-1 rounded bg-[#3c3c3c] px-1 text-[13px] text-white outline-none ring-1 ring-[#007acc]"
-                    />
-                  ) : (
-                    <>
-                      <button
-                        onClick={() => openFile(f.id)}
-                        onDoubleClick={() => { setRenamingId(f.id); setNameDraft(f.name); }}
-                        className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
-                      >
-                        <span className="text-[#519aba]">{isRunnable(f.name) ? "JS" : "TX"}</span>
-                        <span className="truncate">{f.name}</span>
-                      </button>
-                      <button
-                        onClick={() => deleteFile(f.id)}
-                        aria-label={`Delete ${f.name}`}
-                        className="hidden shrink-0 rounded p-0.5 text-[#858585] hover:bg-[#4a4a4a] hover:text-white group-hover:block"
-                      >
-                        <Trash size={13} />
-                      </button>
-                    </>
-                  )}
-                </div>
-              ))}
-              {myFiles.length === 0 && (
-                <p className="px-2 py-2 text-[12px] text-[#6e6e6e]">
-                  No files yet. Use the + above, or right-click the desktop.
-                </p>
-              )}
+        {/* Explorer: overlay drawer on narrow screens, docked sidebar on >= @md */}
+        {explorerOpen && (
+          <div className="absolute bottom-0 left-10 top-0 z-20 flex w-48 shrink-0 flex-col border-r border-black/30 bg-[#252526] text-[13px] shadow-xl @md:static @md:w-52 @md:border-r-0 @md:shadow-none">
+            <div className="flex items-center justify-between px-4 py-2">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#858585]">Explorer</p>
+              <button
+                onClick={newFile}
+                aria-label="New file"
+                className="rounded p-0.5 text-[#858585] hover:bg-[#3a3a3a] hover:text-white"
+              >
+                <FilePlus size={15} />
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 px-2">
+              <p className="flex items-center gap-1 px-2 py-1 font-semibold text-[#cccccc]">▾ DIWAKAR-OS</p>
+              <div className="os-scroll overflow-y-auto">
+                {myFiles.map((f) => (
+                  <div
+                    key={f.id}
+                    className={`group flex w-full items-center gap-1.5 rounded px-2 py-[3px] ${
+                      tab === f.id ? "bg-[#37373d] text-white" : "text-[#cccccc] hover:bg-[#2a2d2e]"
+                    }`}
+                  >
+                    {renamingId === f.id ? (
+                      <input
+                        autoFocus
+                        value={nameDraft}
+                        onChange={(e) => setNameDraft(e.target.value)}
+                        onBlur={commitRename}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") commitRename();
+                          if (e.key === "Escape") {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setRenamingId(null);
+                          }
+                        }}
+                        className="min-w-0 flex-1 rounded bg-[#3c3c3c] px-1 text-[13px] text-white outline-none ring-1 ring-[#007acc]"
+                      />
+                    ) : (
+                      <>
+                        <button
+                          onClick={() => openFile(f.id)}
+                          onDoubleClick={() => { setRenamingId(f.id); setNameDraft(f.name); }}
+                          className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
+                        >
+                          <span className="text-[#519aba]">{isRunnable(f.name) ? "JS" : "TX"}</span>
+                          <span className="truncate">{f.name}</span>
+                        </button>
+                        <button
+                          onClick={() => deleteFile(f.id)}
+                          aria-label={`Delete ${f.name}`}
+                          className="hidden shrink-0 rounded p-0.5 text-[#858585] hover:bg-[#4a4a4a] hover:text-white group-hover:block"
+                        >
+                          <Trash size={13} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ))}
+                {myFiles.length === 0 && (
+                  <p className="px-2 py-2 text-[12px] text-[#6e6e6e]">
+                    No files yet. Use the + above, or right-click the desktop.
+                  </p>
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Editor column */}
         <div className="flex min-w-0 flex-1 flex-col">
@@ -362,20 +377,20 @@ export default function CodeApp({ fileId }: { fileId?: string }) {
       </div>
 
       {/* Status bar */}
-      <div className="flex shrink-0 items-center justify-between bg-[#007acc] px-3 text-[12px] text-white">
-        <div className="flex items-center gap-4">
+      <div className="flex shrink-0 items-center justify-between gap-2 bg-[#007acc] px-3 text-[12px] text-white">
+        <div className="flex items-center gap-3">
           <span className="flex items-center gap-1"><GitBranch size={13} weight="bold" /> main</span>
-          <span>✕ 0 ⚠ 0</span>
+          <span className="hidden @sm:inline">✕ 0 ⚠ 0</span>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           {item && isRunnable(item.name) && (
             <button onClick={run} className="flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-white/15" aria-label="Run file">
               <Play size={12} weight="fill" /> Run
             </button>
           )}
-          <span>Ln {lines}, Col 1</span>
-          <span>UTF-8</span>
-          <span>{item ? languageOf(item.name) : "Plain Text"}</span>
+          <span className="tabular-nums">Ln {lines}, Col 1</span>
+          <span className="hidden @md:inline">UTF-8</span>
+          <span className="hidden @sm:inline">{item ? languageOf(item.name) : "Plain Text"}</span>
           <Bell size={13} />
         </div>
       </div>

@@ -9,6 +9,8 @@
     z-index: 910;
     box-sizing: border-box;
     width: min(52rem, calc(100vw - 2.5rem));
+    max-height: calc(100vh - 2.5rem);
+    overflow-y: auto;
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

@@ -83,7 +83,9 @@ const APP_SPINNER = (
  *  (keyed by winId), so two Terminals have two independent histories. */
 const APP_RENDER: Record<AppId, (win: Win) => React.ReactNode> = {
   about: () => <AboutApp />,
-  projects: () => <ProjectsApp />,
+  projects: (w) => (
+    <ProjectsApp />
+  ),
   journal: () => <JournalApp />,
   notes: () => <NotesApp />,
   contact: () => <ContactApp />,
@@ -156,7 +158,11 @@ export default function Desktop() {
   useEffect(() => {
     hydrate();
     hydrateFiles();
-    if (sessionStorage.getItem(BOOTED_KEY)) setPhase("desktop");
+    try {
+      if (sessionStorage.getItem(BOOTED_KEY)) setPhase("desktop");
+    } catch {
+      // Session storage may be restricted in private contexts.
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -212,7 +218,7 @@ export default function Desktop() {
         }
         return;
       }
-      if (e.key !== "Escape") return;
+      if (e.key !== "Escape" || e.defaultPrevented) return;
       if (spotlightOpen) return; // Spotlight handles its own Escape
       if (menu) {
         setMenu(null);
@@ -222,12 +228,17 @@ export default function Desktop() {
         setInfoItem(null);
         return;
       }
+      if (renamingId) {
+        setRenamingId(null);
+        return;
+      }
+      if (document.querySelector('[data-os-modal="true"]')) return;
       if (!focused || typing) return;
       close(focused.winId);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [focused, close, minimize, menu, infoItem, spotlightOpen, phase]);
+  }, [focused, close, minimize, menu, infoItem, renamingId, spotlightOpen, phase]);
 
   const deskFiles = childrenOf(files, null);
 
@@ -373,12 +384,14 @@ export default function Desktop() {
               <DesktopWidgets right={ICON_EDGE + deskCols * ICON_COL_W + WIDGET_GAP} />
             )}
 
-            {/* Icons: scattered on desktop, springboard grid on mobile */}
+            {/* Icons: scattered on desktop, scrollable springboard grid on mobile */}
             {isMobile === null ? null : isMobile ? (
-              <div className="grid grid-cols-3 justify-items-center gap-y-8 px-6 pt-14">
-                {APPS.map((app) => (
-                  <DesktopIcon key={app.id} app={app} constraintsRef={desktopRef} mobile />
-                ))}
+              <div className="os-scroll h-full overflow-y-auto overscroll-contain px-6 pb-20 pt-14">
+                <div className="grid grid-cols-3 justify-items-center gap-y-8">
+                  {APPS.map((app) => (
+                    <DesktopIcon key={app.id} app={app} constraintsRef={desktopRef} mobile />
+                  ))}
+                </div>
               </div>
             ) : (
               deskApps.map((app, i) => (
@@ -458,13 +471,6 @@ export default function Desktop() {
             {/* Wi-Fi off takeover */}
             <AnimatePresence>{!wifiOn && <WifiOverlay />}</AnimatePresence>
 
-            {/* Right-click menu (desktop surface or a desktop item) */}
-            <AnimatePresence>
-              {menu && (
-                <ContextMenu pos={menu.pos} entries={menu.entries} onClose={() => setMenu(null)} />
-              )}
-            </AnimatePresence>
-
             {/* Get Info panel */}
             <AnimatePresence>
               {infoItem && files[infoItem.id] && (
@@ -480,6 +486,15 @@ export default function Desktop() {
               <SubscribeNudge />
             </>
           )}
+
+          {/* Right-click menu rendered above Dock/MenuBar stacking contexts while matching desktop coordinates */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 top-7 z-[60]">
+            <AnimatePresence>
+              {menu && (
+                <ContextMenu pos={menu.pos} entries={menu.entries} onClose={() => setMenu(null)} />
+              )}
+            </AnimatePresence>
+          </div>
 
           <ConsentBanner />
           <AnalyticsBridge />
@@ -499,7 +514,11 @@ export default function Desktop() {
       {phase === "login" && !mobileGateOpen && (
         <LoginScreen
           onDone={() => {
-            sessionStorage.setItem(BOOTED_KEY, "1");
+            try {
+              sessionStorage.setItem(BOOTED_KEY, "1");
+            } catch {
+              // Storage unavailable; desktop still opens.
+            }
             setPhase("desktop");
           }}
         />

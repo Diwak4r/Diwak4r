@@ -1,7 +1,7 @@
 // Newsletter app and nudge test for DiwakarOS. Serves out/ (run `npm run build` first),
 // stubs Turnstile and the Worker, and drives the real desktop.
 // Run from portfolio-os/: node scripts/verify-newsletter.mjs
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-browser.mjs";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -38,7 +38,7 @@ const TURNSTILE_STUB = `window.turnstile = {
 };`;
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
 
-const browser = await chromium.launch({ headless: true });
+const browser = await launchChromium();
 let failed = 0;
 const check = (label, pass, detail = "") => {
   console.log(`${pass ? "PASS" : "FAIL"}  ${label}${pass ? "" : `  -> ${detail}`}`);

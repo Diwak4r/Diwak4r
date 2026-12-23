@@ -2,12 +2,13 @@
 
 # Diwakar Ray Yadav
 
-BIT student in Kathmandu. I test new AI models by building things with them.
+I test AI products at Springbase AI, and I build my own from Kathmandu.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-diwakaryadav.com.np-000000?style=for-the-badge&logo=firefoxbrowser&logoColor=FF7139)](https://www.diwakaryadav.com.np/?utm_source=github&utm_medium=social&utm_campaign=profile-readme)
 [![DiwakarOS](https://img.shields.io/badge/DiwakarOS-desktop%20version-000000?style=for-the-badge&logo=apple&logoColor=white)](https://www.os.diwakaryadav.com.np/?utm_source=github&utm_medium=social&utm_campaign=profile-readme)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-diwak4r-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/diwak4r)
 [![X](https://img.shields.io/badge/X-@Norwakar-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Norwakar)
+[![Product Hunt](https://img.shields.io/badge/Product%20Hunt-@diwak4r-000000?style=for-the-badge&logo=producthunt&logoColor=DA552F)](https://www.producthunt.com/@diwak4r)
 [![Email](https://img.shields.io/badge/Email-Diwak4r.comp@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:Diwak4r.comp@gmail.com)
 
 <a href="https://www.os.diwakaryadav.com.np/?utm_source=github&utm_medium=social&utm_campaign=profile-readme">
@@ -20,13 +21,29 @@ BIT student in Kathmandu. I test new AI models by building things with them.
 
 ### Hi, I'm Diwakar
 
-My first job had nothing to do with AI. I worked in an office in Kathmandu, handling NEPSE share trading and keeping the CCTV system running. Then AI came along. I started tinkering with it, and I never really stopped.
+I work at Springbase AI as a Product Experience QA, product tester, and alpha tester. I test AI products, LLM apps, agents, and workflows, then report bugs, unclear steps, and product gaps. I also study BIT.
 
-Today I study BIT, work as a Growth Intern at Springbase AI, and contribute to open source. On the side, I'm learning Python through CS50P. When a new AI model drops, I build something with it and share it on [X](https://x.com/Norwakar).
+My first job had nothing to do with AI. I worked in an office in Kathmandu, handling NEPSE share trading and keeping the CCTV system running. When AI came along, I started tinkering with it, and I never really stopped.
+
+Most developers in Nepal can't pay for AI tools, because they don't have international cards. So I built [Nepal AI Gateway](https://ai.diwakaryadav.com.np/), a free AI API that needs no card.
+
+When a new AI model drops, I test it by building something and share it on [X](https://x.com/Norwakar). I also [write about what I learn](https://www.diwakaryadav.com.np/blog/).
 
 ### Things I've built
 
 <table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kathmandu-cinematic.netlify.app/"><img src="images/builds/kathmandu.webp" alt="Kathmandu at night: a lit stupa with prayer flags and sky lanterns" width="100%" /></a>
+      <br /><a href="https://kathmandu-cinematic.netlify.app/"><b>Kathmandu, Above the Rooftops</b></a>
+      <br /><sub>My city from a rooftop, made with GPT-6.3 Astra.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://elephant-bicycle-diwak4r.netlify.app/"><img src="images/builds/elephant-velodrome.webp" alt="An elephant on a red bicycle next to a stunt ramp" width="100%" /></a>
+      <br /><a href="https://elephant-bicycle-diwak4r.netlify.app/"><b>Elephant Stunt Velodrome</b></a>
+      <br /><sub>An elephant doing bicycle stunts, made with an Antigravity swarm.</sub>
+    </td>
+  </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://ai.diwakaryadav.com.np/"><img src="images/nag-screenshot.webp" alt="Nepal AI Gateway website" width="100%" /></a>
@@ -71,9 +88,11 @@ Today I study BIT, work as a Growth Intern at Springbase AI, and contribute to o
 <summary><b>What I work with</b></summary>
 <br />
 
-<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=html,css,js,threejs,react,nextjs,cloudflare,supabase,powershell,git,github,python&perline=12" alt="HTML, CSS, JavaScript, Three.js, React, Next.js, Cloudflare, Supabase, PowerShell, Git, GitHub, Python" /></a>
+<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=js,react,nextjs,threejs,cloudflare,supabase,powershell&perline=12" alt="JavaScript, React, Next.js, Three.js, Cloudflare, Supabase, PowerShell" /></a>
 
-HTML, CSS & JavaScript · Three.js · React & Next.js · Cloudflare Workers · Supabase · PowerShell · Git & GitHub · Python (learning)
+**AI:** product and model testing, LLM APIs, agent workflows, browser automation<br />
+**Building:** JavaScript, React, Next.js, Three.js, Cloudflare Workers, Supabase, PowerShell<br />
+**Growth:** SEO and AI search (AEO), content
 
 </details>
 
@@ -90,7 +109,6 @@ HTML, CSS & JavaScript · Three.js · React & Next.js · Cloudflare Workers · S
 
 <div align="center">
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Diwak4r&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" width="49%" />
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Diwak4r&theme=tokyo-night&hide_border=true&area=true" alt="Activity Graph" width="49%" />
 </div>
 
 </details>

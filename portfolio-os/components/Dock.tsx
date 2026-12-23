@@ -85,11 +85,11 @@ function DockAppMenu({ app, onClose }: { app: AppDef; onClose: () => void }) {
   }, [onClose]);
 
   const item =
-    "block w-full rounded-md px-2.5 py-1.5 text-left text-[13px] text-white/85 transition-colors hover:bg-(--accent-btn) hover:text-(--accent-contrast)";
+    "block w-full rounded-md px-2.5 py-1.5 text-left text-[13px] text-(--chrome-ink) transition-colors hover:bg-(--accent-btn) hover:text-(--accent-contrast)";
 
   return (
     <div
-      className="bar-chrome absolute bottom-[calc(100%+14px)] left-1/2 z-50 w-52 -translate-x-1/2 rounded-lg border border-white/[0.12] p-1 shadow-[0_18px_50px_rgba(0,0,0,0.55)]"
+      className="bar-chrome absolute bottom-[calc(100%+14px)] left-1/2 z-50 w-52 -translate-x-1/2 rounded-lg border border-(--chrome-border) p-1 shadow-[0_18px_50px_rgba(0,0,0,0.42)]"
       role="menu"
       onPointerDown={(e) => e.stopPropagation()}
     >
@@ -107,7 +107,7 @@ function DockAppMenu({ app, onClose }: { app: AppDef; onClose: () => void }) {
           {own.length > 1 ? ` — ${i + 1}` : ""}
         </button>
       ))}
-      {own.length > 0 && <div className="mx-2 my-1 border-t border-white/[0.08]" aria-hidden />}
+      {own.length > 0 && <div className="mx-2 my-1 border-t border-(--chrome-divider)" aria-hidden />}
       <button
         role="menuitem"
         className={item}
@@ -180,7 +180,7 @@ function DockItem({ app, mouseX }: { app: AppDef; mouseX: MotionValue<number> })
 
         {/* Tooltip */}
         {!menuOpen && (
-          <span className="dock-tip pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] text-white/90 opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
+          <span className="dock-tip pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] text-(--chrome-ink) opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
             {app.name}
           </span>
         )}
@@ -188,7 +188,7 @@ function DockItem({ app, mouseX }: { app: AppDef; mouseX: MotionValue<number> })
         {/* Running indicator */}
         {isOpen && (
           <span
-            className="absolute -bottom-[7px] left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-white/70"
+            className="absolute -bottom-[7px] left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-(--chrome-indicator)"
             aria-hidden
           />
         )}
@@ -230,7 +230,7 @@ function LinkItem({ link, mouseX }: { link: QuickLink; mouseX: MotionValue<numbe
         <link.icon weight="fill" className="h-[52%] w-[52%] text-white/90" />
       </span>
 
-      <span className="dock-tip pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] text-white/90 opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
+      <span className="dock-tip pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] text-(--chrome-ink) opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
         {link.label}
       </span>
     </motion.button>
@@ -260,15 +260,15 @@ function TrashItem({ mouseX }: { mouseX: MotionValue<number> }) {
       onClick={launch}
       style={reduce ? { width: base, height: base } : { width: size, height: size }}
       aria-label={hasItems ? "Trash, has items" : "Trash, empty"}
-      className="group relative flex aspect-square items-center justify-center rounded-[26%] bg-white/[0.09] shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
+      className="group relative flex aspect-square items-center justify-center rounded-[26%] bg-(--chrome-surface) shadow-[0_8px_20px_rgba(0,0,0,0.28)]"
     >
       <span ref={scope} className="flex h-[55%] w-[55%] items-center justify-center">
         <Trash
-          className={`h-full w-full ${hasItems ? "text-white/90" : "text-white/50"}`}
+          className={`h-full w-full ${hasItems ? "text-(--chrome-ink)" : "text-(--chrome-ink-muted)"}`}
           weight={hasItems ? "fill" : "duotone"}
         />
       </span>
-      <span className="dock-tip pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] text-white/90 opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
+      <span className="dock-tip pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] text-(--chrome-ink) opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
         Trash
       </span>
     </motion.button>
@@ -308,24 +308,38 @@ export default function Dock() {
   );
   const scale = useFitScale(navRef, running.length);
 
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      if (mouseX.get() === Infinity) return;
+      const el = navRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        mouseX.set(Infinity);
+      }
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [mouseX]);
+
   return (
-    <div className="absolute inset-x-0 bottom-3 z-40 flex justify-center">
+    <div className="pointer-events-none absolute inset-x-0 bottom-3 z-40 flex justify-center">
       <motion.nav
         ref={navRef}
         onMouseMove={(e) => mouseX.set(e.pageX)}
         onMouseLeave={() => mouseX.set(Infinity)}
         style={{ scale, transformOrigin: "bottom center" }}
-        className="dock-chrome flex items-end gap-2.5 rounded-[26px] border border-white/[0.14] px-3 pb-2 pt-2 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+        className="dock-chrome pointer-events-auto flex items-end gap-2.5 rounded-[26px] border border-(--chrome-border) px-3 pb-2 pt-2 shadow-[0_20px_50px_rgba(0,0,0,0.42)]"
         aria-label="Dock"
       >
         {[...DOCK_APPS, ...running].map((app) => (
           <DockItem key={app.id} app={app} mouseX={mouseX} />
         ))}
-        <span className="mx-0.5 h-11 w-px self-end bg-white/15" aria-hidden />
+        <span className="mx-0.5 h-11 w-px self-end bg-(--chrome-border)" aria-hidden />
         {QUICK_LINKS.map((link) => (
           <LinkItem key={link.id} link={link} mouseX={mouseX} />
         ))}
-        <span className="mx-0.5 h-11 w-px self-end bg-white/15" aria-hidden />
+        <span className="mx-0.5 h-11 w-px self-end bg-(--chrome-border)" aria-hidden />
         <TrashItem mouseX={mouseX} />
       </motion.nav>
     </div>

@@ -37,9 +37,9 @@ const RISKY: RegExp[] = [
 ];
 
 const ROASTS = [
-  "bro really typed that on a PORTFOLIO site 💀 the audacity is unmatched",
+  "bro really typed that on a PORTFOLIO site the audacity is unmatched",
   "nah that command is giving villain era. blocked and reported to your mom.",
-  "you did NOT just try to nuke my desktop 😭 go touch grass bestie",
+  "you did NOT just try to nuke my desktop go touch grass bestie",
   "that's a whole crash-out. this ain't your homework folder, chill.",
   "caught in 4k trying to delete everything. sir this is a Wendy's.",
   "the rizz is zero and the permissions are zero-er. denied.",
@@ -211,7 +211,7 @@ export default function TerminalApp({ winId }: { winId: string }) {
         return out(...history.current.map((h, i) => `  ${i + 1}  ${h}`));
       case "neofetch":
         return out(
-          "OS:        DiwakarOS 2.0 (web)",
+          "OS:        DiwakarOS 3.0 (web)",
           "Host:      diwakaryadav.com.np",
           "Shell:     dsh 1.0",
           `Accent:    ${useSystem.getState().tone}`,

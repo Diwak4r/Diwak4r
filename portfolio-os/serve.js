@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "out");
-const PORT = 4173;
+const PORT = Number(process.env.PORT ?? 4173);
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -22,7 +22,7 @@ const TYPES = {
   ".woff2": "font/woff2",
 };
 
-http
+const server = http
   .createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
     let file = path.normalize(path.join(ROOT, pathname));
@@ -52,6 +52,8 @@ http
     });
     fs.createReadStream(file).pipe(res);
   })
-  .listen(PORT, () => {
-    console.log(`Serving out/ at http://localhost:${PORT} (cache disabled)`);
+  .listen(PORT, "127.0.0.1", () => {
+    const addr = server.address();
+    const actualPort = typeof addr === "object" && addr ? addr.port : PORT;
+    console.log(`Serving out/ at http://127.0.0.1:${actualPort} (cache disabled)`);
   });

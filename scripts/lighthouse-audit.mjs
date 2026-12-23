@@ -10,6 +10,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { findChromiumExecutable } from "./lib/browser.mjs";
 
 const url = process.argv[2];
 const label = process.argv[3] || "site";
@@ -19,8 +20,11 @@ if (!url) {
 }
 
 const ROOT = process.cwd();
-const CHROME =
-  "C:/Users/acer/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe";
+const CHROME = await findChromiumExecutable();
+if (!CHROME) {
+  console.error("No Chromium/Chrome executable found. Set CHROME_PATH or run `npx playwright install chromium`.");
+  process.exit(3);
+}
 
 // Resolve the Lighthouse CLI entry point across known layouts.
 function resolveLighthouse() {
@@ -46,6 +50,7 @@ if (!LH) {
 const useNode = LH.endsWith(".js");
 const cmd = useNode ? process.execPath : LH;
 const baseArgs = useNode ? [LH] : [];
+fs.mkdirSync(path.join(ROOT, "reports"), { recursive: true });
 const outBase = path.join(ROOT, "reports", `lighthouse-${label}`);
 
 const args = [

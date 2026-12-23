@@ -10,15 +10,22 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.os.diwakaryadav.com.np"),
   title: "DiwakarOS | Diwakar Ray Yadav's Interactive Portfolio",
   description:
-    "An interactive, macOS-style desktop experience showcasing Diwakar Ray Yadav's work. For the full written portfolio, visit diwakaryadav.com.np.",
+    "Diwakar Ray Yadav tests AI products at Springbase AI and built Nepal AI Gateway. Explore his work in DiwakarOS, a portfolio that runs as a desktop.",
   alternates: {
-    canonical: "https://www.diwakaryadav.com.np/",
+    canonical: "https://www.os.diwakaryadav.com.np/",
   },
   openGraph: {
     type: "website",
+    url: "https://www.os.diwakaryadav.com.np/",
     siteName: "Diwakar Ray Yadav",
     title: "DiwakarOS | Diwakar Ray Yadav's Interactive Portfolio",
-    description: "Diwakar's portfolio as a desktop: his story, projects, blog, and 3D worlds you can explore.",
+    description: "Diwakar's portfolio as a desktop: his role as a Product Experience QA, product tester, and alpha tester at Springbase AI, plus his projects, blog, and 3D worlds.",
+    images: ["/images/hero-800.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DiwakarOS | Diwakar Ray Yadav's Interactive Portfolio",
+    description: "Diwakar's portfolio as a desktop: his role as a Product Experience QA, product tester, and alpha tester at Springbase AI, plus his projects, blog, and 3D worlds.",
     images: ["/images/hero-800.webp"],
   },
 };
@@ -40,7 +47,7 @@ const personJsonLd = {
     "https://x.com/Norwakar",
     "https://www.instagram.com/diwak4r/",
   ],
-  jobTitle: "AI & Workflow Intern",
+  jobTitle: "Product Experience QA, Product Tester, and Alpha Tester",
   worksFor: { "@type": "Organization", name: "Springbase AI" },
 };
 

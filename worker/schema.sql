@@ -37,3 +37,5 @@ CREATE TABLE IF NOT EXISTS hits (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, host, source, medium, campaign, path)
 );
+
+CREATE INDEX IF NOT EXISTS idx_hits_day ON hits (day);

@@ -44,24 +44,24 @@ export default function ExperienceCoach() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8, scale: 0.98 }}
           transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 28 }}
-          className="bar-chrome absolute bottom-28 left-5 z-[45] w-[310px] rounded-2xl border border-white/[0.12] p-4 shadow-[0_24px_70px_rgba(0,0,0,0.52)]"
+          className="bar-chrome absolute bottom-28 left-5 z-[45] w-[310px] rounded-2xl border border-(--chrome-border) p-4 shadow-[0_24px_70px_rgba(0,0,0,0.42)]"
           aria-label="DiwakarOS quick tour"
         >
           <button
             onClick={dismiss}
             aria-label="Dismiss quick tour"
-            className="absolute right-3 top-3 rounded-md p-1 text-white/40 transition hover:bg-white/10 hover:text-white"
+            className="absolute right-3 top-3 rounded-md p-1 text-(--chrome-ink-subtle) transition hover:bg-(--chrome-surface-hover) hover:text-(--chrome-ink)"
           >
             <X size={14} aria-hidden />
           </button>
 
-          <div className="flex items-center gap-2 text-white/90">
-            <Sparkle size={17} weight="fill" className="text-accent-300" aria-hidden />
+          <div className="flex items-center gap-2 text-(--chrome-ink)">
+            <Sparkle size={17} weight="fill" className="text-(--accent-btn)" aria-hidden />
             <p className="text-[13px] font-semibold">This desktop is alive.</p>
           </div>
-          <p className="mt-2 pr-5 text-[12px] leading-5 text-white/52">
+          <p className="mt-2 pr-5 text-[12px] leading-5 text-(--chrome-ink-muted)">
             Drag windows, right-click the desktop, change the wallpaper, or press
-            <span className="mx-1 inline-flex items-center gap-1 rounded border border-white/10 bg-white/[0.07] px-1.5 py-0.5 text-white/75">
+            <span className="mx-1 inline-flex items-center gap-1 rounded border border-(--chrome-border) bg-(--chrome-surface) px-1.5 py-0.5 text-(--chrome-ink)">
               <Command size={11} weight="bold" aria-hidden /> K
             </span>
             to launch anything.

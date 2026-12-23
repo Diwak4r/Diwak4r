@@ -21,7 +21,11 @@ function readPositions(): StoredPos {
 }
 
 export function clearIconPositions() {
-  localStorage.removeItem(POS_KEY);
+  try {
+    localStorage.removeItem(POS_KEY);
+  } catch {
+    // Storage unavailable.
+  }
 }
 
 /**
@@ -77,9 +81,13 @@ export default function DesktopIcon({
   }, [mobile]);
 
   const savePosition = () => {
-    const all = readPositions();
-    all[app.id] = { x: x.get(), y: y.get() };
-    localStorage.setItem(POS_KEY, JSON.stringify(all));
+    try {
+      const all = readPositions();
+      all[app.id] = { x: x.get(), y: y.get() };
+      localStorage.setItem(POS_KEY, JSON.stringify(all));
+    } catch {
+      // Storage unavailable or full; layout remains active in memory.
+    }
   };
 
   const handleClick = () => {

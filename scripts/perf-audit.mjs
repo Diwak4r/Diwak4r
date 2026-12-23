@@ -14,6 +14,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { findChromiumExecutable } from "./lib/browser.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -26,24 +27,22 @@ if (!url) {
   process.exit(2);
 }
 
-const CHROME =
-  "C:/Users/acer/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe";
+const CHROME = await findChromiumExecutable();
+if (!CHROME) {
+  console.error("No Chromium/Chrome executable found. Set CHROME_PATH or run `npx playwright install chromium`.");
+  process.exit(3);
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Windows Defender real-time scanning intermittently locks files in reports/
-// during overwrite (EPERM), and a sync fs call on a locked file can BLOCK
-// (never throw). So: write to the temp dir (always reliable), then kick off a
-// DETACHED copy into reports/ so a blocked syscall can't stall the audit.
-async function safeWrite(reportsPath, tmpPath) {
+// Cross-platform best-effort copy from temp dir into reports/.
+function safeWrite(reportsPath, tmpPath) {
   try {
-    const cp = spawn(
-      "cmd",
-      ["/c", `copy /Y "${tmpPath}" "${reportsPath}" >nul`],
-      { detached: true, stdio: "ignore" }
-    );
-    cp.unref();
-  } catch {}
+    fs.mkdirSync(path.dirname(reportsPath), { recursive: true });
+    fs.copyFileSync(tmpPath, reportsPath);
+  } catch (err) {
+    console.warn(`[perf] could not copy report to ${reportsPath}: ${err.message}`);
+  }
 }
 
 class CDP {

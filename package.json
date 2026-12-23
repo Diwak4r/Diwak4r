@@ -4,17 +4,21 @@
   "private": true,
   "description": "Diwakar Yadav portfolio — main static site (diwakaryadav.com.np) + DiwakarOS (os.diwakaryadav.com.np).",
   "scripts": {
-    "test:main": "node scripts/verify-main-site.mjs",
-    "test:os": "npm --prefix portfolio-os run test",
-    "test:os:live": "npm --prefix portfolio-os run test:live",
-    "test": "npm run test:main && npm run test:os",
-    "seo": "node scripts/gen-seo-files.mjs",
+    "seo": "node scripts/gen-head.mjs && node scripts/gen-seo-files.mjs",
+    "gen:blogs": "node scripts/gen-blogs.mjs",
+    "test:automation": "node scripts/test-automation.mjs",
     "test:blogs": "node scripts/verify-blogs.mjs",
+    "test:main": "node scripts/verify-main-site.mjs",
     "test:subscribe": "node scripts/verify-subscribe-ui.mjs",
     "test:contact": "node scripts/verify-contact-ui.mjs",
-    "test:worker": "npm --prefix worker run test",
     "test:consent": "node scripts/verify-consent-ui.mjs",
-    "test:landing": "node scripts/verify-landing.mjs"
+    "test:landing": "node scripts/verify-landing.mjs",
+    "test:worker": "npm --prefix worker run test",
+    "test:os": "npm --prefix portfolio-os run test",
+    "test:os:live": "npm --prefix portfolio-os run test:live",
+    "test": "npm run test:automation && npm run test:blogs",
+    "verify:ui": "npm run test:main && npm run test:consent && npm run test:contact && npm run test:landing && npm run test:subscribe",
+    "verify:all": "npm test && npm run verify:ui && npm run test:worker"
   },
   "devDependencies": {
     "playwright": "^1.61.1"

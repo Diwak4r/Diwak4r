@@ -5,8 +5,25 @@ Allow: /
 Disallow: /.git/
 Disallow: /.vscode/
 Disallow: /.idea/
-Crawl-delay: 1
+
+# Explicit allow for major AI search & assistant crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://www.diwakaryadav.com.np/sitemap.xml
 
-# A short guide to this site for AI assistants: https://www.diwakaryadav.com.np/llms.txt
+# Guides to this site for AI assistants:
+#   https://www.diwakaryadav.com.np/llms.txt
+#   https://www.diwakaryadav.com.np/llms-full.txt

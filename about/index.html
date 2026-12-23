@@ -3,11 +3,13 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://subscribe.diwakaryadav.com.np https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FEFAE0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <title>About | Diwakar Ray Yadav</title>
     <link rel="canonical" href="https://www.diwakaryadav.com.np/about/">
 
@@ -29,18 +31,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-    <!-- Performance: Preconnect to external resources -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Google Fonts loaded asynchronously to unblock first paint -->
-    <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap"
-            rel="stylesheet">
-    </noscript>
+    <!-- Performance: Preconnect to external resources -->    <link rel="alternate" type="application/rss+xml" title="Diwakar Ray Yadav Blog RSS Feed"
+        href="https://www.diwakaryadav.com.np/feed.xml">
 
     <!-- Critical CSS: variables, reset, header, layout -->
     <style>
@@ -51,7 +43,7 @@
             --text-secondary: #4A5568;
             --text-muted: #718096;
             --accent-primary: #B87A5C;
-            --accent-secondary: #A98467;
+            --accent-secondary: #8F5A41;
             --border-light: #E2E8F0;
             --card-bg: #FFFFFF;
             --header-bg: rgba(254, 250, 224, 0.95);
@@ -71,7 +63,7 @@
             --text-secondary: #CBD5E1;
             --text-muted: #94A3B8;
             --accent-primary: #FB923C;
-            --accent-secondary: #F97316;
+            --accent-secondary: #FDBA74;
             --border-light: #2D2D2D;
             --card-bg: #1E1E1E;
             --header-bg: rgba(18, 18, 18, 0.95);
@@ -90,7 +82,7 @@
                 --text-secondary: #CBD5E1;
                 --text-muted: #94A3B8;
                 --accent-primary: #FB923C;
-                --accent-secondary: #F97316;
+                --accent-secondary: #FDBA74;
                 --border-light: #2D2D2D;
                 --card-bg: #1E1E1E;
                 --header-bg: rgba(18, 18, 18, 0.95);
@@ -102,7 +94,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: "Google Sans Flex", "Google Sans Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-optical-sizing: auto;
             background-color: var(--bg-primary);
             color: var(--text-primary);
@@ -110,7 +102,7 @@
         }
 
         .font-display {
-            font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: "Google Sans Flex", "Google Sans Fallback", -apple-system, BlinkMacSystemFont, sans-serif;
             font-weight: 600;
         }
 
@@ -190,471 +182,121 @@
         }
     </style>
 
-    <link rel="stylesheet" href="../css/style.70264e79.css?v=0e6a5ba">
-    <noscript><link rel="stylesheet" href="../css/style.70264e79.css?v=0e6a5ba"></noscript>
+    <link rel="stylesheet" href="../css/style.70264e79.css?v=20261223i">
+    <noscript><link rel="stylesheet" href="../css/style.70264e79.css?v=20261223i"></noscript>
 
     <!-- SEO & Open Graph -->
     <meta name="description"
-        content="Diwakar Ray Yadav, a BIT student in Kathmandu, Nepal. Growth Intern at Springbase AI, builder of Nepal AI Gateway, and tests new AI models by building things with them.">
+        content="Diwakar Ray Yadav is a BIT student in Kathmandu who tests AI products at Springbase AI and built Nepal AI Gateway, a free AI API for developers in Nepal.">
     <meta property="og:title" content="About | Diwakar Ray Yadav">
-    <meta property="og:description" content="BIT student and Growth Intern at Springbase AI in Kathmandu. Built Nepal AI Gateway and tests new AI models by building things with them.">
+    <meta property="og:description" content="BIT student and Product Experience QA, product tester, and alpha tester at Springbase AI in Kathmandu. Built Nepal AI Gateway and tests AI products with real tasks.">
     <meta property="og:image" content="https://www.diwakaryadav.com.np/images/hero-800.webp">
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://www.diwakaryadav.com.np/about/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="About | Diwakar Ray Yadav">
-    <meta name="twitter:description" content="BIT student and Growth Intern at Springbase AI in Kathmandu. Built Nepal AI Gateway and tests new AI models by building things with them.">
+    <meta name="twitter:description" content="BIT student and Product Experience QA, product tester, and alpha tester at Springbase AI in Kathmandu. Built Nepal AI Gateway and tests AI products with real tasks.">
     <meta name="twitter:image" content="https://www.diwakaryadav.com.np/images/hero-800.webp">
 
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Diwakar Ray Yadav",
-        "url": "https://www.diwakaryadav.com.np/about/",
-        "image": "https://www.diwakaryadav.com.np/images/hero-800.webp",
-        "jobTitle": "Growth Intern",
-        "description": "BIT student and Growth Intern at Springbase AI in Kathmandu, Nepal. Built Nepal AI Gateway, an AI API for Nepali developers that needs no international card.",
-        "worksFor": {
-            "@type": "Organization",
-            "name": "Springbase AI"
-        },
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Kathmandu",
-            "addressCountry": "NP"
-        },
-        "sameAs": [
-            "https://www.linkedin.com/in/diwak4r/",
-            "https://github.com/Diwak4r",
-            "https://www.instagram.com/diwak4r/"
-        ]
-    }
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "ProfilePage",
+                    "@id": "https://www.diwakaryadav.com.np/about/",
+                    "url": "https://www.diwakaryadav.com.np/about/",
+                    "name": "About Diwakar Ray Yadav",
+                    "isPartOf": {
+                        "@id": "https://www.diwakaryadav.com.np/#website"
+                    },
+                    "mainEntity": {
+                        "@id": "https://www.diwakaryadav.com.np/#person"
+                    }
+                },
+                {
+                    "@type": "Person",
+                    "@id": "https://www.diwakaryadav.com.np/#person",
+                    "name": "Diwakar Ray Yadav",
+                    "alternateName": [
+                        "Diwakar Yadav",
+                        "Diwak4r"
+                    ],
+                    "url": "https://www.diwakaryadav.com.np/",
+                    "image": "https://www.diwakaryadav.com.np/images/diwakar-avatar.webp",
+                    "jobTitle": "Product Experience QA, Product Tester, and Alpha Tester",
+                    "description": "Diwakar Ray Yadav tests AI products at Springbase AI and builds with new models. Creator of Nepal AI Gateway, a free AI API for developers in Nepal.",
+                    "worksFor": {
+                        "@type": "Organization",
+                        "name": "Springbase AI"
+                    },
+                    "affiliation": {
+                        "@type": "CollegeOrUniversity",
+                        "name": "Himalayan Whitehouse International College"
+                    },
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Kathmandu",
+                        "addressCountry": "NP"
+                    },
+                    "knowsAbout": [
+                        "AI product testing",
+                        "Large language models",
+                        "AI agents",
+                        "LLM APIs",
+                        "Prompt engineering",
+                        "Three.js",
+                        "SEO and answer engine optimization"
+                    ],
+                    "sameAs": [
+                        "https://www.linkedin.com/in/diwak4r/",
+                        "https://github.com/Diwak4r",
+                        "https://x.com/Norwakar",
+                        "https://www.instagram.com/diwak4r/",
+                        "https://www.producthunt.com/@diwak4r"
+                    ]
+                }
+            ]
+        }
     </script>
 
     <style>
-        /* About Page Specific Styles */
-        .about-hero {
+        /* About page */
+        .about-intro {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-            gap: 3rem;
-            align-items: start;
-            margin-bottom: 3rem;
-        }
-
-        .profile-card {
-            position: sticky;
-            top: 100px;
-        }
-
-        .profile-image-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 280px;
-            margin: 0 auto 1.5rem;
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-
-        .profile-image-wrapper:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .profile-image-wrapper::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            z-index: 1;
-        }
-
-        .profile-image-wrapper:hover::before {
-            opacity: 0.1;
-        }
-
-        .profile-image {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 1/1;
-            object-fit: contain;
-            object-position: center;
-            display: block;
-        }
-
-        .profile-info {
-            text-align: center;
-        }
-
-        .profile-name {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
-
-        .profile-location {
-            color: var(--text-muted);
-            display: flex;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+            gap: 4rem;
             align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
+            padding: 2rem 0 5rem;
         }
-
-        .profile-social {
-            display: flex;
-            justify-content: center;
-            gap: 0.75rem;
-        }
-
-        .profile-social a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
-        }
-
-        .profile-social a:hover {
-            background: var(--accent-primary);
-            color: white;
-            transform: translateY(-3px);
-        }
-
-        .about-main {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .story-card {
-            padding: 2rem;
-        }
-
-        .story-card h3 {
-            margin-bottom: 1.5rem;
-            color: var(--accent-primary);
-        }
-
-        .story-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-        }
-
-        .story-text p {
-            margin-bottom: 1rem;
-        }
-
-        .story-text p:last-child {
-            margin-bottom: 0;
-        }
-
-        .highlight-text {
-            color: var(--accent-primary);
-            font-weight: 500;
-        }
-
-        /* Currently Exploring - Cleaner Version */
-        .exploring-card {
-            background: linear-gradient(135deg, var(--card-bg) 0%, var(--bg-secondary) 100%);
-            border-left: 4px solid var(--accent-primary);
-        }
-
-        .exploring-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .explore-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem 1rem;
-            background: var(--bg-primary);
-            border-radius: 8px;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
-        }
-
-        .explore-item:hover {
-            transform: translateX(5px);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .explore-icon {
-            font-size: 1.3rem;
-        }
-
-        .explore-text {
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
-
-        /* Experience & Education: stacked cards, one row per entry */
-        .info-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: 2rem;
-        }
-
-        .info-card {
-            padding: 1.75rem 2rem;
-        }
-
-        .info-card h3 {
-            margin-bottom: 1.5rem;
-            font-size: 1.25rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .path-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.75rem;
-        }
-
-        .path-item {
-            display: grid;
-            grid-template-columns: 9.5rem minmax(0, 1fr);
-            gap: 1.5rem;
-        }
-
-        .path-date {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
-            padding-top: 0.2rem;
-        }
-
-        .path-date--now {
-            color: var(--accent-primary);
-            font-weight: 600;
-        }
-
-        .path-title {
-            font-size: 1.05rem;
-            font-weight: 600;
-            line-height: 1.4;
-        }
-
-        .path-org {
-            font-size: 0.95rem;
-            color: var(--text-primary);
-            margin-top: 0.15rem;
-        }
-
-        .path-desc {
-            font-size: 0.95rem;
-            line-height: 1.65;
-            color: var(--text-secondary);
-            margin-top: 0.5rem;
-            max-width: 62ch;
-        }
-
-        .skill-row {
-            margin-bottom: 1rem;
-        }
-
-        .skill-row:last-child {
-            margin-bottom: 0;
-        }
-
-        .skill-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-        }
-
-        .skill-bar-outer {
-            height: 8px;
-            background: var(--bg-secondary);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .skill-bar-inner {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-            border-radius: 4px;
-            transition: width 1s ease;
-        }
-
-        /* Categorized Skill Chips */
-        .skill-cats {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .skill-cat h4 {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--accent-primary);
-            margin-bottom: 0.75rem;
-        }
-
-        .chip-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .chip {
-            font-size: 0.8rem;
-            padding: 0.35rem 0.8rem;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-light);
-            border-radius: 20px;
-            color: var(--text-secondary);
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
-        }
-
-        .chip:hover {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        /* X Profile CTA */
-        .x-cta {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem;
-            background: var(--bg-secondary);
-            border-radius: var(--radius);
-            margin-top: 1.5rem;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
-        }
-
-        .x-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .x-cta-icon {
-            font-size: 1.5rem;
-        }
-
-        .x-cta-text {
-            flex: 1;
-        }
-
-        .x-cta-text strong {
-            display: block;
-            margin-bottom: 0.25rem;
-        }
-
-        .x-cta-text span {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .x-cta-btn {
-            padding: 0.5rem 1rem;
-            background: var(--accent-primary);
-            color: white;
-            text-decoration: none;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
-        }
-
-        .x-cta-btn:hover {
-            background: var(--accent-secondary);
-            transform: scale(1.05);
-        }
-
-        /* Card eyebrows, story lede, closing CTA */
-        .card-eyebrow {
-            font-size: 0.72rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--accent-primary);
-            margin-bottom: 0.4rem;
-        }
-
-        .story-lede {
-            font-size: 1.15rem;
-            color: var(--text-primary);
-            font-weight: 500;
-        }
-
-        .cta-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            padding: 1.75rem 2rem;
-        }
-
-        .cta-card h3 {
-            margin-bottom: 0.25rem;
-        }
-
-        .cta-actions {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .about-hero {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .profile-card {
-                position: static;
-            }
-
-            .profile-image-wrapper {
-                max-width: 200px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .info-card,
-            .story-card {
-                padding: 1.5rem 1.25rem;
-            }
-
-            .path-item {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 0.35rem;
-            }
-
-            .exploring-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .x-cta {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .cta-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
+        .about-intro h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.1; font-weight: 600; text-wrap: balance; }
+        .about-intro img { width: 100%; height: auto; border-radius: var(--radius-lg); }
+        .about-lede { margin-top: 1.5rem; max-width: 52ch; font-size: 1.2rem; line-height: 1.6; color: var(--text-secondary); }
+        .about-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1.25rem; padding: 0; list-style: none; }
+        .about-links a { display: inline-flex; align-items: center; min-height: 44px; }
+        .about-links a, .about-prose a { color: var(--accent-secondary); font-weight: 600; text-underline-offset: 0.25em; }
+        .about-links a:hover, .about-prose a:hover { color: var(--text-primary); }
+        .about-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem 3rem; padding: 3.5rem 0 0; }
+        .about-row h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
+        .about-prose { display: grid; gap: 1.1rem; max-width: 65ch; font-size: 1.075rem; line-height: 1.7; color: var(--text-secondary); }
+        .about-list { display: grid; gap: 2.25rem; margin: 0; padding: 0; list-style: none; }
+        .about-list li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.25rem 2rem; }
+        .about-list h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
+        .about-list p { max-width: 60ch; line-height: 1.6; color: var(--text-secondary); }
+        .about-list .about-org { color: var(--accent-secondary); font-weight: 500; }
+        .about-list .about-date { line-height: 1.61rem; }
+        .about-skills { display: grid; gap: 1.1rem; margin: 0; }
+        .about-skills div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.25rem 2rem; }
+        .about-skills dt { font-weight: 600; }
+        .about-skills dd { margin: 0; max-width: 60ch; line-height: 1.6; color: var(--text-secondary); }
+        @media (max-width: 768px) {
+            .about-intro { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 4rem 0 2rem; }
+            .about-intro img { max-width: 14rem; }
+            .about-links { gap: 0 0.9rem; }
+            .about-row, .about-list li, .about-skills div { grid-template-columns: minmax(0, 1fr); }
         }
     </style>
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(xml|txt|json)"}}]},"eagerness":"moderate"}]}</script>
 </head>
 
 <body>
@@ -667,301 +309,205 @@
                 <ul class="nav-links">
                     <li><a href="/" class="nav-link">Home</a></li>
                     <li><a href="/projects/" class="nav-link">Projects</a></li>
-                    <li><a href="/about/" class="nav-link active">About</a></li>
+                    <li><a href="/about/" class="nav-link active" aria-current="page">About</a></li>
                     <li><a href="/blog/" class="nav-link">Blog</a></li>
                     <li><a href="/contact/" class="nav-link">Contact</a></li>
-                    <li><a href="https://www.os.diwakaryadav.com.np/" class="nav-link" target="_blank" rel="noopener">OS ↗</a></li>
+                    <li><a href="https://www.os.diwakaryadav.com.np/" class="nav-link" target="_blank" rel="noopener noreferrer">OS ↗</a></li>
                 </ul>
-                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
-                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </button>
-                <button class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+                <div class="nav-actions">
+                    <button id="cmdk-trigger" type="button" class="nav-search-btn" aria-label="Search site (Ctrl+K)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <span class="nav-search-label">Search</span>
+                        <kbd class="nav-kbd">Ctrl+K</kbd>
+                    </button>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                    <button class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+                        <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </button>
+                </div>
             </nav>
         </div>
     </header>
 
     <!-- About Section -->
-    <section class="section" id="main-content" role="region" aria-label="About Diwakar">
+    <main class="section about" id="main-content">
         <div class="container">
-            <div class="text-center mb-8 fade-in">
-                <h1 class="text-4xl font-display font-semibold">About Me</h1>
-            </div>
-
-            <div class="about-hero">
-                <!-- Left: Profile Card -->
-                <div class="profile-card card fade-in">
-                    <div class="profile-image-wrapper">
-                        <img src="../images/diwakar-avatar.webp" alt="Diwakar Ray Yadav" class="profile-image"
-                            width="600" height="600" loading="lazy" decoding="async" />
-                    </div>
-                    <div class="profile-info">
-                        <h2 class="profile-name">Diwakar Ray Yadav</h2>
-                        <p class="profile-location">
-                            <span>📍</span> Kathmandu, Nepal
-                        </p>
-                        <div class="profile-social">
-                            <a href="https://www.instagram.com/diwak4r/" target="_blank" rel="noopener noreferrer"
-                                title="Instagram" aria-label="Instagram">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                                </svg>
-                            </a>
-                            <a href="https://github.com/Diwak4r" target="_blank" rel="noopener noreferrer"
-                                title="GitHub" aria-label="GitHub">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path
-                                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                                </svg>
-                            </a>
-                            <a href="https://www.linkedin.com/in/diwak4r/" target="_blank"
-                                rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path
-                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                                </svg>
-                            </a>
-                            <a href="https://x.com/Norwakar" target="_blank" rel="noopener noreferrer"
-                                title="X" aria-label="X">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path
-                                        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
+            <header class="about-intro">
+                <div>
+                    <h1 class="font-display">I test AI products, and I build my own.</h1>
+                    <p class="about-lede">I'm Diwakar Ray Yadav, a BIT student in Kathmandu, Nepal. At Springbase AI, I work as a Product Experience QA, product tester, and alpha tester.</p>
+                    <ul class="about-links">
+                        <li><a href="/contact/">Contact</a></li>
+                        <li><a href="https://github.com/Diwak4r" target="_blank" rel="me noopener noreferrer">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/diwak4r/" target="_blank" rel="me noopener noreferrer">LinkedIn</a></li>
+                        <li><a href="https://x.com/Norwakar" target="_blank" rel="me noopener noreferrer">X</a></li>
+                        <li><a href="https://www.instagram.com/diwak4r/" target="_blank" rel="me noopener noreferrer">Instagram</a></li>
+                    </ul>
                 </div>
+                <img src="../images/diwakar-avatar-720.webp" alt="Diwakar Ray Yadav" width="400" height="400" fetchpriority="high" decoding="async">
+            </header>
 
-                <!-- Right: Main Content -->
-                <div class="about-main">
-                    <!-- My Story -->
-                    <div class="card story-card fade-in">
-                        <p class="card-eyebrow">Profile</p>
-                        <h3 class="text-2xl font-semibold">My Story</h3>
-                        <div class="story-text">
-                            <p class="story-lede">
-                                My first job had nothing to do with AI. I worked in an office in Kathmandu, handling NEPSE share trading for a few accounts and keeping the CCTV system running.
-                            </p>
-                            <p>
-                                But I've always loved tinkering and exploring. So when AI came along, I started playing with it, and I never really stopped.
-                            </p>
-                            <p>
-                                That curiosity took me to <span class="highlight-text">The Mindsnack</span>, an AI startup here in Kathmandu. I helped people find them on Google and in AI search, and I rebuilt their website.
-                            </p>
-                            <p>
-                                Along the way, I noticed a problem. Most developers in Nepal can't pay for AI tools, because they don't have international cards. So I built <span class="highlight-text">Nepal AI Gateway</span>, an AI API made for them. Right now it gives developers a free API for a stealth model, no card needed.
-                            </p>
-                            <p>
-                                Today I study <span class="highlight-text">BIT</span>, work as a Growth Intern at <span class="highlight-text">Springbase AI</span>, and contribute to open source. On the side, I'm learning Python through CS50P.
-                            </p>
-                            <p>
-                                When a new AI model drops, I test it by building something, like a whole castle in one HTML file, and share it on <a href="https://x.com/Norwakar" target="_blank" rel="noopener noreferrer" class="highlight-text">X</a>.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Experience & Education: one row per entry, date on the left -->
-                    <div class="info-grid">
-                        <!-- Experience -->
-                        <div class="card info-card fade-in">
-                            <p class="card-eyebrow">Experience</p>
-                            <h3>Where I've worked</h3>
-                            <div class="path-list">
-                            <div class="path-item">
-                                <p class="path-date path-date--now">Sep 2026 - Present</p>
-                                <div>
-                                    <h4 class="path-title">Growth Intern</h4>
-                                    <p class="path-org">Springbase AI</p>
-                                    <p class="path-desc">Organic growth: community distribution, AI directory listings, content, and referral tracking.</p>
-                                </div>
-                            </div>
-                            <div class="path-item">
-                                <p class="path-date">Jun - Sep 2026</p>
-                                <div>
-                                    <h4 class="path-title">AI Growth Strategist</h4>
-                                    <p class="path-org">The Mindsnack</p>
-                                    <p class="path-desc">Worked on how the company shows up in Google and AI search (SEO and AEO), and rebuilt its website.</p>
-                                </div>
-                            </div>
-                            <div class="path-item">
-                                <p class="path-date">2024 - Early 2026</p>
-                                <div>
-                                    <h4 class="path-title">Executive Assistant &amp; IT Operations</h4>
-                                    <p class="path-org">MC Group of Companies</p>
-                                    <p class="path-desc">Ran the daily office work: email, Excel reports, and documents. Fixed PC and WiFi problems and handled NEPSE / TMS tasks. This is where I started using AI to work faster.</p>
-                                </div>
-                            </div>
-                            </div>
-                        </div>
-
-                        <!-- Education -->
-                        <div class="card info-card fade-in">
-                            <p class="card-eyebrow">Education</p>
-                            <h3>Where I studied</h3>
-                            <div class="path-list">
-                            <div class="path-item">
-                                <p class="path-date path-date--now">2024 - Present</p>
-                                <div>
-                                    <h4 class="path-title">Bachelor of Information Technology</h4>
-                                    <p class="path-org">Himalayan Whitehouse International College</p>
-                                </div>
-                            </div>
-                            <div class="path-item">
-                                <p class="path-date">2022 - 2023</p>
-                                <div>
-                                    <h4 class="path-title">Diploma in Computer Application</h4>
-                                    <p class="path-org">IT Plus Computer Institute</p>
-                                </div>
-                            </div>
-                            <div class="path-item">
-                                <p class="path-date">2021 - 2023</p>
-                                <div>
-                                    <h4 class="path-title">+2 Science (NEB)</h4>
-                                    <p class="path-org">Shree Mahadev Janata Model Secondary School, Harion, Sarlahi</p>
-                                </div>
-                            </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Skills -->
-                    <div class="card info-card fade-in">
-                        <p class="card-eyebrow">Skills</p>
-                        <h3>What I work with</h3>
-                        <div class="skill-cats">
-                            <div class="skill-cat">
-                                <h4>Building</h4>
-                                <div class="chip-row">
-                                    <span class="chip">HTML, CSS &amp; JavaScript</span>
-                                    <span class="chip">Three.js</span>
-                                    <span class="chip">React &amp; Next.js</span>
-                                    <span class="chip">Cloudflare Workers</span>
-                                    <span class="chip">Supabase</span>
-                                    <span class="chip">PowerShell</span>
-                                    <span class="chip">Git &amp; GitHub</span>
-                                </div>
-                            </div>
-                            <div class="skill-cat">
-                                <h4>Working with AI</h4>
-                                <div class="chip-row">
-                                    <span class="chip">Testing new models</span>
-                                    <span class="chip">Building with coding agents</span>
-                                    <span class="chip">LLM APIs &amp; gateways</span>
-                                    <span class="chip">Agent workflows</span>
-                                    <span class="chip">Browser automation</span>
-                                </div>
-                            </div>
-                            <div class="skill-cat">
-                                <h4>Growth</h4>
-                                <div class="chip-row">
-                                    <span class="chip">SEO &amp; AEO</span>
-                                    <span class="chip">Community distribution</span>
-                                    <span class="chip">Content</span>
-                                    <span class="chip">Referral tracking</span>
-                                </div>
-                            </div>
-                            <div class="skill-cat">
-                                <h4>CS foundations</h4>
-                                <div class="chip-row">
-                                    <span class="chip">C &amp; C++</span>
-                                    <span class="chip">Java</span>
-                                    <span class="chip">Python (learning)</span>
-                                    <span class="chip">Data structures</span>
-                                    <span class="chip">Operating systems</span>
-                                    <span class="chip">ESP32 / Arduino</span>
-                                </div>
-                            </div>
-                            <div class="skill-cat">
-                                <h4>Office &amp; IT</h4>
-                                <div class="chip-row">
-                                    <span class="chip">Excel reporting</span>
-                                    <span class="chip">PC &amp; network support</span>
-                                    <span class="chip">NEPSE / TMS</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Currently Exploring -->
-                    <div class="card exploring-card fade-in">
-                        <p class="card-eyebrow">Now</p>
-                        <h3 class="text-2xl font-semibold mb-2">Currently Exploring</h3>
-                        <p class="text-secondary">What I'm digging into these days.</p>
-                        <div class="exploring-grid">
-                            <div class="explore-item">
-                                <span class="explore-icon">🤖</span>
-                                <span class="explore-text">AI Agents</span>
-                            </div>
-                            <div class="explore-item">
-                                <span class="explore-icon">🧪</span>
-                                <span class="explore-text">Model Testing</span>
-                            </div>
-                            <div class="explore-item">
-                                <span class="explore-icon">🔎</span>
-                                <span class="explore-text">SEO + AEO</span>
-                            </div>
-                            <div class="explore-item">
-                                <span class="explore-icon">🔄</span>
-                                <span class="explore-text">AI Workflows</span>
-                            </div>
-                            <div class="explore-item">
-                                <span class="explore-icon">🌐</span>
-                                <span class="explore-text">Browser Automation</span>
-                            </div>
-                            <div class="explore-item">
-                                <span class="explore-icon">🏰</span>
-                                <span class="explore-text">Three.js Worlds</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- CTA -->
-                    <div class="card cta-card fade-in">
-                        <div>
-                            <h3 class="text-2xl font-semibold">Want to see what I've built?</h3>
-                            <p class="text-secondary">Projects, experiments, and posts.</p>
-                        </div>
-                        <div class="cta-actions">
-                            <a href="/projects/" class="btn btn-primary">See the work</a>
-                            <a href="/contact/" class="btn btn-secondary">Get in touch</a>
-                        </div>
-                    </div>
+            <section class="about-row" aria-labelledby="story">
+                <h2 id="story">Story</h2>
+                <div class="about-prose">
+                    <p>My first job had nothing to do with AI. I worked in an office in Kathmandu, handling NEPSE share trading for a few accounts and keeping the CCTV system running. When AI came along, I started tinkering with it, and I never really stopped.</p>
+                    <p>That took me to The Mindsnack, an AI startup here in Kathmandu. I helped people find them on Google and in AI search, and I rebuilt their website.</p>
+                    <p>Along the way I noticed a problem. Most developers in Nepal can't pay for AI tools, because they don't have international cards. So I built <a href="https://ai.diwakaryadav.com.np/" target="_blank" rel="noopener noreferrer">Nepal AI Gateway</a>, a free AI API that needs no card.</p>
+                    <p>When a new AI model drops, I test it by building something, like <a href="https://burg-falkenrast.netlify.app/" target="_blank" rel="noopener noreferrer">a whole castle in one HTML file</a>. I also contribute to open source.</p>
                 </div>
-            </div>
+            </section>
+
+            <section class="about-row" aria-labelledby="experience">
+                <h2 id="experience">Experience</h2>
+                <ol class="about-list">
+                        <li>
+                            <p class="about-date">Dec 2026 - Present</p>
+                            <div>
+                                <h3>Product Experience QA, Product Tester &amp; Alpha Tester</h3>
+                                <p class="about-org">Springbase AI</p>
+                                <p>I test AI products, LLM apps, agents, and workflows, then report bugs, unclear steps, and product gaps.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <p class="about-date">Jun - Sep 2026</p>
+                            <div>
+                                <h3>AI Growth Strategist</h3>
+                                <p class="about-org">The Mindsnack</p>
+                                <p>I worked on how the company shows up in Google and AI search (SEO and AEO), and rebuilt its website.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <p class="about-date">2024 - Early 2026</p>
+                            <div>
+                                <h3>Executive Assistant &amp; IT Operations</h3>
+                                <p class="about-org">MC Group of Companies</p>
+                                <p>I ran the daily office work, fixed PC and WiFi problems, and handled NEPSE and TMS tasks. This is where I started using AI to work faster.</p>
+                            </div>
+                        </li>
+                </ol>
+            </section>
+
+            <section class="about-row" aria-labelledby="skills">
+                <h2 id="skills">Skills</h2>
+                <dl class="about-skills">
+                        <div><dt>AI</dt><dd>Product and model testing, LLM APIs, agent workflows, browser automation</dd></div>
+                        <div><dt>Building</dt><dd>JavaScript, React, Next.js, Three.js, Cloudflare Workers, Supabase, PowerShell</dd></div>
+                        <div><dt>Growth</dt><dd>SEO and AI search (AEO), content</dd></div>
+                </dl>
+            </section>
+
+            <section class="about-row" aria-labelledby="education">
+                <h2 id="education">Education</h2>
+                <ol class="about-list">
+                        <li>
+                            <p class="about-date">2024 - Present</p>
+                            <div>
+                                <h3>Bachelor of Information Technology</h3>
+                                <p class="about-org">Himalayan Whitehouse International College</p>
+                            </div>
+                        </li>
+                        <li>
+                            <p class="about-date">2022 - 2023</p>
+                            <div>
+                                <h3>Diploma in Computer Application</h3>
+                                <p class="about-org">IT Plus Computer Institute</p>
+                            </div>
+                        </li>
+                        <li>
+                            <p class="about-date">2021 - 2023</p>
+                            <div>
+                                <h3>+2 Science (NEB)</h3>
+                                <p class="about-org">Shree Mahadev Janata Model Secondary School, Harion, Sarlahi</p>
+                            </div>
+                        </li>
+                </ol>
+            </section>
+
+            <section class="about-row" aria-labelledby="now">
+                <h2 id="now">Now</h2>
+                <div class="about-prose">
+                    <p>These days I'm exploring AI agents, model testing, AI search, browser automation, and Three.js worlds.</p>
+                    <p><a href="/projects/">See what I've built</a></p>
+                </div>
+            </section>
         </div>
-    </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Diwakar Ray Yadav. All rights reserved.</p>
+            <div class="footer-grid">
+                <div>
+                    <a href="/" class="footer-brand-name font-display">Diwakar Ray Yadav</a>
+                    <p class="footer-brand-desc">BIT student in Kathmandu. I work at Springbase AI as a Product Experience QA, product tester, and alpha tester. I build Nepal AI Gateway and test new AI models through real projects.</p>
+                </div>
+                <div>
+                    <h2 class="footer-col-title">Navigate</h2>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/projects/">Projects</a></li>
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/blog/">Blog</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-col-title">Resources</h2>
+                    <ul class="footer-links">
+                        <li><a href="/feed.xml">RSS Feed</a></li>
+                        <li><a href="/llms.txt">llms.txt</a></li>
+                        <li><a href="/privacy/">Privacy &amp; Cookies</a></li>
+                        <li><a href="https://www.os.diwakaryadav.com.np/" target="_blank" rel="noopener noreferrer">DiwakarOS ↗</a></li>
+                        <li><button type="button" data-open-search>Search (Ctrl+K)</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-col-title">Connect</h2>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/Diwak4r" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+                        <li><a href="https://www.linkedin.com/in/diwak4r/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+                        <li><a href="https://x.com/Norwakar" target="_blank" rel="noopener noreferrer">X (@Norwakar) ↗</a></li>
+                        <li><a href="https://www.instagram.com/diwak4r/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+                        <li><a href="https://www.producthunt.com/@diwak4r" target="_blank" rel="noopener noreferrer">Product Hunt ↗</a></li>
+                        <li><a href="mailto:Diwak4r.comp@gmail.com">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Diwakar Ray Yadav. All rights reserved.</p>
+                <div class="footer-meta">
+                    <button type="button" class="footer-action-link" data-back-to-top>Back to top ↑</button>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <script src="../js/script.18984fdc.js" defer></script>
-    <script src="../js/consent.js?v=20261104b" defer></script>
+    <script src="../js/script.18984fdc.js?v=20261223i" defer></script>
+    <script src="../js/consent.js?v=20261203a" defer></script>
     <script src="../js/landing.js?v=20261104d" defer></script>
-    <script src="../js/subscribe.js?v=20261104b" defer></script>
-    <!-- Cloudflare Web Analytics: replace CF_BEACON_TOKEN with your token from dash.cloudflare.com > Web Analytics > Add a site -->
+    <script src="../js/subscribe.js?v=20261203a" defer></script>
 </body>
 
 </html>

@@ -29,17 +29,34 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify site, SEO, model registry, and UI flows
+        run: npm test && npm run verify:ui
+
       - name: Assemble publishable root site
         run: |
+          rm -rf _site
           mkdir -p _site
           for item in *; do
             case "$item" in
-              portfolio-os|node_modules|.git|.workbuddy-ai|.github|scripts|worker|_site) ;;
+              README.md|CLAUDE.md|specs|package*.json|_headers|overview.md|codebase-assessment.md|SECURITY.md|reports|.qa-screens|.live-qa|CLAUDE-SECURITY-*|post-blog|portfolio-os|scripts|worker|node_modules|.git|.github|.workbuddy*|.agent*|.task|.playwright-mcp|.next|_site|docs|*.log) ;;
               *) cp -R "$item" "_site/$item" ;;
             esac
           done
           touch _site/.nojekyll
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

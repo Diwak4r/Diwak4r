@@ -37,8 +37,12 @@ export default function NotesApp() {
 
   // Load the stored note once on mount.
   useEffect(() => {
-    setText(localStorage.getItem(NOTES_KEY) ?? "");
-    setSavedAt(localStorage.getItem(NOTES_DATE_KEY));
+    try {
+      setText(localStorage.getItem(NOTES_KEY) ?? "");
+      setSavedAt(localStorage.getItem(NOTES_DATE_KEY));
+    } catch {
+      // Storage unavailable; start with a fresh pad.
+    }
   }, []);
 
   const onChange = (value: string) => {
@@ -52,8 +56,12 @@ export default function NotesApp() {
         hour: "numeric",
         minute: "2-digit",
       }).format(new Date());
-      localStorage.setItem(NOTES_KEY, value);
-      localStorage.setItem(NOTES_DATE_KEY, stamp);
+      try {
+        localStorage.setItem(NOTES_KEY, value);
+        localStorage.setItem(NOTES_DATE_KEY, stamp);
+      } catch {
+        // Storage unavailable or full; keep note in memory.
+      }
       setSavedAt(stamp);
       setStatus("saved");
     }, 400);

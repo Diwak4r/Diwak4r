@@ -1,10 +1,7 @@
 /*
   # Security Headers for Cloudflare Pages
   # These headers protect against various web attacks
-  
-  # Prevent clickjacking attacks
-  X-Frame-Options: DENY
-  
+
   # Prevent MIME-type sniffing 
   X-Content-Type-Options: nosniff
   
@@ -17,11 +14,9 @@
   # Restrict browser features and APIs
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   
-  # Content Security Policy - Strict but allows your resources
-  # img-src includes i.pinimg.com: blog thumbnails are hotlinked from Pinterest
+  # Content Security Policy - Strict but allows GA4, Turnstile, Worker API, and DiwakarOS framing
   # script/connect include static.cloudflareinsights.com: CF Web Analytics beacon
-  # can be re-added without breaking the policy
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.pinimg.com; connect-src 'self' https://cloudflareinsights.com https://subscribe.diwakaryadav.com.np; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.pinimg.com; connect-src 'self' https://cloudflareinsights.com https://subscribe.diwakaryadav.com.np https://*.google-analytics.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'self' https://www.os.diwakaryadav.com.np https://os.diwakaryadav.com.np; base-uri 'self'; form-action 'self';
 
   # Force HTTPS (HSTS)
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload

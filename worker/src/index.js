@@ -1,7 +1,7 @@
-// Subscribe API for diwakaryadav.com.np and os.diwakaryadav.com.np.
+// Subscribe, Contact, and Analytics Worker for diwakaryadav.com.np and os.diwakaryadav.com.np.
 // POST /subscribe        public, protected by Turnstile + per-IP limit
 // GET  /unsubscribe?t=   public, one token per subscriber
-// GET  /subscribers      private, Bearer ADMIN_TOKEN, JSON or ?format=csv
+// GET  /subscribers      private, Bearer ADMIN_TOKEN, JSON (paginated) or ?format=csv
 // POST /contact          public, a contact-form or Notes message; Turnstile + per-IP limit
 // GET  /messages         private, Bearer ADMIN_TOKEN, newest first
 // POST /hit              public, counts one visit that arrived from outside (no cookie, no address)
@@ -15,16 +15,20 @@ const MESSAGE_MAX = 5000;
 const SHORT_FIELD_MAX = 200;
 const MESSAGE_SOURCES = ["site-contact", "os-contact", "os-note"]; // os-note has no name or email
 const HOUR_MS = 3_600_000;
-const MAX_HIT_ROWS_PER_DAY = 2000; // keeps a flood of made-up campaign names from filling the table
+const MAX_HIT_ROWS_PER_DAY = 2000; // keeps a flood of made-up paths/campaigns from filling the table
+const SUBSCRIBERS_DEFAULT_LIMIT = 200;
+const SUBSCRIBERS_MAX_LIMIT = 1000;
+const NTFY_TOPIC_RE = /^[a-zA-Z0-9_-]{1,128}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TURNSTILE_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
-
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const cors = corsHeaders(request.headers.get("Origin"), env);
 
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: cors });
+    }
 
     try {
       if (request.method === "POST" && url.pathname === "/subscribe") return await subscribe(request, env, cors);
@@ -36,14 +40,19 @@ export default {
       if (request.method === "GET" && url.pathname === "/stats") return await stats(request, url, env);
       return json({ error: "not_found" }, 404, cors);
     } catch (err) {
-      console.error("worker failure", url.pathname, err.message);
+      console.error("worker failure", url.pathname, err?.message || err);
       return json({ error: "server_error" }, 500, cors);
     }
   },
+
 };
 
 function corsHeaders(origin, env) {
-  const allowed = env.ALLOWED_ORIGINS.split(",").map((o) => o.trim());
+  const raw = typeof env?.ALLOWED_ORIGINS === "string" ? env.ALLOWED_ORIGINS : "";
+  const allowed = raw
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean);
   if (!origin || !allowed.includes(origin)) return { Vary: "Origin" };
   return {
     "Access-Control-Allow-Origin": origin,
@@ -66,20 +75,39 @@ function clean(value, max) {
   return value.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
 }
 
+function getClientIp(request) {
+  return clean(request.headers.get("CF-Connecting-IP"), 64);
+}
+
+async function sha256Bytes(text) {
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+}
+
 async function sha256(text) {
-  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  const bytes = await sha256Bytes(text);
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 async function verifyTurnstile(token, ip, env) {
-  if (typeof token !== "string" || !token) return false;
+  const secret = typeof env?.TURNSTILE_SECRET === "string" ? env.TURNSTILE_SECRET.trim() : "";
+  if (typeof token !== "string" || !token || !secret) return false;
   const form = new FormData();
-  form.append("secret", env.TURNSTILE_SECRET);
+  form.append("secret", secret);
   form.append("response", token);
   if (ip) form.append("remoteip", ip);
-  const res = await fetch(TURNSTILE_URL, { method: "POST", body: form });
-  const out = await res.json();
-  return out.success === true;
+  try {
+    const res = await fetch(TURNSTILE_URL, {
+      method: "POST",
+      body: form,
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return false;
+    const out = await res.json();
+    return out?.success === true;
+  } catch (err) {
+    console.error("turnstile verify error", err?.message || err);
+    return false;
+  }
 }
 
 async function subscribe(request, env, cors) {
@@ -93,21 +121,27 @@ async function subscribe(request, env, cors) {
   }
 
   // Honeypot: a bot fills the hidden field. Reply with success and store nothing.
-  if (body.website) return json({ ok: true }, 200, cors);
+  if (body?.website) return json({ ok: true }, 200, cors);
 
-  const name = clean(body.name, NAME_MAX);
-  const email = clean(body.email, EMAIL_MAX).toLowerCase();
-  const source = clean(body.source, SOURCE_MAX);
+  const name = clean(body?.name, NAME_MAX);
+  const email = clean(body?.email, EMAIL_MAX).toLowerCase();
+  const source = clean(body?.source, SOURCE_MAX);
   if (!name || !EMAIL_RE.test(email)) return json({ error: "invalid" }, 400, cors);
 
-  const ip = request.headers.get("CF-Connecting-IP") || "";
-  if (!(await verifyTurnstile(body.turnstile, ip, env))) return json({ error: "captcha" }, 400, cors);
+  const ip = getClientIp(request);
+  if (!(await verifyTurnstile(body?.turnstile, ip, env))) return json({ error: "captcha" }, 400, cors);
 
-  const ipHash = await sha256(ip + env.IP_SALT);
-  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM subscribers WHERE ip_hash = ? AND created_at > ?")
-    .bind(ipHash, Date.now() - HOUR_MS)
-    .first();
-  if (recent.n >= HOURLY_LIMIT_PER_IP) return json({ error: "rate_limited" }, 429, cors);
+  let ipHash;
+  if (ip) {
+    ipHash = await sha256(ip + (env.IP_SALT || ""));
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM subscribers WHERE ip_hash = ? AND created_at > ?")
+      .bind(ipHash, Date.now() - HOUR_MS)
+      .first();
+    if ((recent?.n ?? 0) >= HOURLY_LIMIT_PER_IP) return json({ error: "rate_limited" }, 429, cors);
+  } else {
+    // Do not collapse missing-IP callers into a shared abuse bucket.
+    ipHash = `untracked:${crypto.randomUUID()}`;
+  }
 
   // A repeat email changes nothing, so a person who unsubscribed stays unsubscribed.
   await env.DB.prepare(
@@ -129,18 +163,20 @@ function cleanMessage(value, max) {
 // no email address and no message text, because ntfy.sh is a third-party server. Read the full
 // message with `node messages.mjs`. A failed push never fails the visitor's request.
 async function notify(env, source, name, subject) {
-  if (!env.NTFY_TOPIC) return;
+  const topic = typeof env?.NTFY_TOPIC === "string" ? env.NTFY_TOPIC.trim() : "";
+  if (!topic || !NTFY_TOPIC_RE.test(topic)) return;
   const sender = name || "a visitor";
   const body = subject ? `${sender}: ${subject}` : sender;
   try {
-    const res = await fetch(`https://ntfy.sh/${env.NTFY_TOPIC}`, {
+    const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
       method: "POST",
       headers: { Title: `New portfolio message (${source})`, Tags: "incoming_envelope" },
       body: body.slice(0, 200),
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) console.error("ntfy push failed", res.status);
   } catch (err) {
-    console.error("ntfy push error", err.message);
+    console.error("ntfy push error", err?.message || err);
   }
 }
 
@@ -155,32 +191,40 @@ async function contact(request, env, cors, ctx) {
   }
 
   // Honeypot: a bot fills the hidden field. Reply with success and store nothing.
-  if (body.website) return json({ ok: true }, 200, cors);
+  if (body?.website) return json({ ok: true }, 200, cors);
 
-  const source = clean(body.source, 20);
+  const source = clean(body?.source, 20);
   if (!MESSAGE_SOURCES.includes(source)) return json({ error: "invalid" }, 400, cors);
-  const message = cleanMessage(body.message, MESSAGE_MAX);
-  const name = clean(body.name, NAME_MAX);
-  const email = clean(body.email, EMAIL_MAX).toLowerCase();
+  const message = cleanMessage(body?.message, MESSAGE_MAX);
+  const name = clean(body?.name, NAME_MAX);
+  const email = clean(body?.email, EMAIL_MAX).toLowerCase();
   const needsSender = source !== "os-note";
   if (!message || (needsSender && (!name || !EMAIL_RE.test(email)))) return json({ error: "invalid" }, 400, cors);
 
-  const ip = request.headers.get("CF-Connecting-IP") || "";
-  if (!(await verifyTurnstile(body.turnstile, ip, env))) return json({ error: "captcha" }, 400, cors);
+  const ip = getClientIp(request);
+  if (!(await verifyTurnstile(body?.turnstile, ip, env))) return json({ error: "captcha" }, 400, cors);
 
-  const ipHash = await sha256(ip + env.IP_SALT);
-  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM messages WHERE ip_hash = ? AND created_at > ?")
-    .bind(ipHash, Date.now() - HOUR_MS)
-    .first();
-  if (recent.n >= HOURLY_LIMIT_PER_IP) return json({ error: "rate_limited" }, 429, cors);
+  let ipHash;
+  if (ip) {
+    ipHash = await sha256(ip + (env.IP_SALT || ""));
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM messages WHERE ip_hash = ? AND created_at > ?")
+      .bind(ipHash, Date.now() - HOUR_MS)
+      .first();
+    if ((recent?.n ?? 0) >= HOURLY_LIMIT_PER_IP) return json({ error: "rate_limited" }, 429, cors);
+  } else {
+    ipHash = `untracked:${crypto.randomUUID()}`;
+  }
 
+  const subject = clean(body?.subject, SHORT_FIELD_MAX);
   await env.DB.prepare(
     "INSERT INTO messages (source, name, email, purpose, subject, message, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
   )
-    .bind(source, name, needsSender ? email : "", clean(body.purpose, SHORT_FIELD_MAX), clean(body.subject, SHORT_FIELD_MAX), message, ipHash, Date.now())
+    .bind(source, name, needsSender ? email : "", clean(body?.purpose, SHORT_FIELD_MAX), subject, message, ipHash, Date.now())
     .run();
 
-  ctx.waitUntil(notify(env, source, name, clean(body.subject, SHORT_FIELD_MAX)));
+  if (ctx?.waitUntil) ctx.waitUntil(notify(env, source, name, subject));
+  else await notify(env, source, name, subject);
+
   return json({ ok: true }, 200, cors);
 }
 
@@ -207,10 +251,23 @@ async function unsubscribe(url, env) {
 }
 
 async function isAdmin(request, env) {
+  const token = typeof env?.ADMIN_TOKEN === "string" ? env.ADMIN_TOKEN : "";
+  if (!token) return false;
   const header = request.headers.get("Authorization") || "";
-  const given = new TextEncoder().encode(header);
-  const expected = new TextEncoder().encode(`Bearer ${env.ADMIN_TOKEN}`);
-  return given.byteLength === expected.byteLength && crypto.subtle.timingSafeEqual(given, expected);
+  if (!header) return false;
+  // Compare SHA-256 digests so timingSafeEqual always checks fixed 32-byte buffers without leaking token length.
+  const [givenDigest, expectedDigest] = await Promise.all([
+    sha256Bytes(header),
+    sha256Bytes(`Bearer ${token}`),
+  ]);
+  if (typeof crypto.subtle.timingSafeEqual === "function") {
+    return crypto.subtle.timingSafeEqual(givenDigest, expectedDigest);
+  }
+  const a = new Uint8Array(givenDigest);
+  const b = new Uint8Array(expectedDigest);
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
 }
 
 // A leading = + - @ makes a spreadsheet run the cell as a formula, so prefix a quote.
@@ -223,12 +280,27 @@ function csvCell(value) {
 async function listSubscribers(request, url, env) {
   if (!(await isAdmin(request, env))) return json({ error: "unauthorized" }, 401);
 
-  const { results } = await env.DB.prepare(
-    "SELECT name, email, source, created_at FROM subscribers WHERE unsubscribed_at IS NULL ORDER BY created_at DESC",
-  ).all();
+  const parsedLimit = Number.parseInt(url.searchParams.get("limit") || String(SUBSCRIBERS_DEFAULT_LIMIT), 10);
+  const limit = Number.isFinite(parsedLimit) && parsedLimit > 0
+    ? Math.min(parsedLimit, SUBSCRIBERS_MAX_LIMIT)
+    : SUBSCRIBERS_DEFAULT_LIMIT;
+  const parsedOffset = Number.parseInt(url.searchParams.get("offset") || "0", 10);
+  const offset = Number.isFinite(parsedOffset) && parsedOffset >= 0 ? parsedOffset : 0;
+
+  const [countRow, { results }] = await Promise.all([
+    env.DB.prepare("SELECT COUNT(*) AS total FROM subscribers WHERE unsubscribed_at IS NULL").first(),
+    env.DB.prepare(
+      "SELECT name, email, source, created_at FROM subscribers WHERE unsubscribed_at IS NULL ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?",
+    )
+      .bind(limit, offset)
+      .all(),
+  ]);
+  const total = countRow?.total ?? 0;
   const rows = results.map((r) => ({ ...r, created_at: new Date(r.created_at).toISOString() }));
 
-  if (url.searchParams.get("format") !== "csv") return json({ count: rows.length, subscribers: rows }, 200);
+  if (url.searchParams.get("format") !== "csv") {
+    return json({ count: rows.length, total, limit, offset, subscribers: rows }, 200);
+  }
 
   const lines = ["name,email,source,created_at", ...rows.map((r) => [r.name, r.email, r.source, r.created_at].map(csvCell).join(","))];
   return new Response(lines.join("\n"), {
@@ -247,8 +319,8 @@ async function recordHit(request, env, cors) {
   if (!cors["Access-Control-Allow-Origin"] || !origin) return new Response(null, { status: 403 });
   const host = new URL(origin).hostname.split(".").includes("os") ? "os" : "site";
 
-  const ip = request.headers.get("CF-Connecting-IP") || "";
-  if (env.HIT_LIMITER && !(await env.HIT_LIMITER.limit({ key: ip })).success) {
+  const ip = getClientIp(request);
+  if (ip && env.HIT_LIMITER && !(await env.HIT_LIMITER.limit({ key: ip })).success) {
     return new Response(null, { status: 429, headers: cors });
   }
 
@@ -259,17 +331,18 @@ async function recordHit(request, env, cors) {
     return new Response(null, { status: 400, headers: cors });
   }
 
-  let source = slug(body.source, 60) || "direct";
-  let medium = slug(body.medium, 40) || (source === "direct" ? "none" : "referral");
-  let campaign = slug(body.campaign, 60);
-  const path = typeof body.path === "string" && body.path.startsWith("/") ? body.path.replace(/[^!-~]/g, "").slice(0, 120) : "/";
+  let source = slug(body?.source, 60) || "direct";
+  let medium = slug(body?.medium, 40) || (source === "direct" ? "none" : "referral");
+  let campaign = slug(body?.campaign, 60);
+  let path = typeof body?.path === "string" && body.path.startsWith("/") ? body.path.replace(/[^!-~]/g, "").slice(0, 120) : "/";
   const day = new Date().toISOString().slice(0, 10);
 
   const rows = await env.DB.prepare("SELECT COUNT(*) AS n FROM hits WHERE day = ?").bind(day).first();
-  if (rows.n >= MAX_HIT_ROWS_PER_DAY) {
+  if ((rows?.n ?? 0) >= MAX_HIT_ROWS_PER_DAY) {
     source = "other";
     medium = "other";
     campaign = "";
+    path = "/other";
   }
 
   await env.DB.prepare(

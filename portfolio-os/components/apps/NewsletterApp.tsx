@@ -22,6 +22,7 @@ export default function NewsletterApp() {
   const checkRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const [token, setToken] = useState("");
+  const [checkState, setCheckState] = useState<"loading" | "ready" | "error" | "expired">("loading");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [trap, setTrap] = useState("");
@@ -29,42 +30,96 @@ export default function NewsletterApp() {
   const [status, setStatus] = useState({ text: "Loading the human check.", error: false });
   const [doneName, setDoneName] = useState<string | null>(null);
 
-  useEffect(() => {
-    track("subscribe_open", { source: "os" });
-    let alive = true;
+  const mountWidget = (aliveRef: { current: boolean }) => {
+    setCheckState("loading");
+    setToken("");
+    setStatus({ text: "Loading the human check.", error: false });
     loadTurnstile()
       .then(() => {
-        if (!alive || !checkRef.current || !window.turnstile) return;
+        if (!aliveRef.current || !checkRef.current || !window.turnstile) return;
+        if (widgetId.current) {
+          try {
+            window.turnstile.remove(widgetId.current);
+          } catch {}
+          widgetId.current = null;
+        }
         widgetId.current = window.turnstile.render(checkRef.current, {
           sitekey: TURNSTILE_SITEKEY,
           theme: "dark",
           callback: (t) => {
             setToken(t);
-            setStatus({ text: "", error: false });
+            setCheckState("ready");
+            setStatus((prev) => (prev.error ? prev : { text: "", error: false }));
           },
-          "expired-callback": () => setToken(""),
+          "expired-callback": () => {
+            setToken("");
+            setCheckState("expired");
+            setStatus({ text: "The human check expired. Click Retry check.", error: true });
+          },
           "error-callback": () => {
             setToken("");
-            setStatus({ text: "The human check failed. Close this window and open it again.", error: true });
+            setCheckState("error");
+            setStatus({ text: "The human check failed. Click Retry check to try again.", error: true });
           },
         });
       })
       .catch(() => {
-        if (alive) setStatus({ text: "The human check could not load. Try again later.", error: true });
+        if (aliveRef.current) {
+          setCheckState("error");
+          setStatus({ text: "The human check could not load. Click Retry check.", error: true });
+        }
       });
+  };
+
+  useEffect(() => {
+    track("subscribe_open", { source: "os" });
+    const alive = { current: true };
+    mountWidget(alive);
     return () => {
-      alive = false;
+      alive.current = false;
       if (widgetId.current) window.turnstile?.remove(widgetId.current);
     };
   }, []);
+
+  // Avoid trapping the user in "loading" if Turnstile stalls silently.
+  useEffect(() => {
+    if (checkState !== "loading" || token) return;
+    const t = window.setTimeout(() => {
+      setCheckState("error");
+      setStatus({ text: "The human check timed out. Click Retry check.", error: true });
+    }, 12_000);
+    return () => window.clearTimeout(t);
+  }, [checkState, token]);
+
+  const retryCheck = () => {
+    setToken("");
+    setCheckState("loading");
+    setStatus({ text: "Refreshing the human check.", error: false });
+    if (widgetId.current && window.turnstile) {
+      try {
+        window.turnstile.reset(widgetId.current);
+        return;
+      } catch {
+        // Fall through to full remount.
+      }
+    }
+    mountWidget({ current: true });
+  };
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     const cleanName = name.trim();
     const cleanEmail = email.trim();
-    if (!cleanName) return setStatus({ text: "Please write your name.", error: true });
-    if (!EMAIL_RE.test(cleanEmail)) return setStatus({ text: "That email does not look right.", error: true });
-    if (!token) return setStatus({ text: "Wait for the human check to finish.", error: true });
+    if (cleanName.length < 2) {
+      return setStatus({ text: "Please write your name (at least 2 characters).", error: true });
+    }
+    if (!EMAIL_RE.test(cleanEmail)) {
+      return setStatus({ text: "That email does not look right.", error: true });
+    }
+    if (!token) {
+      retryCheck();
+      return;
+    }
 
     setBusy(true);
     setStatus({ text: "Sending.", error: false });
@@ -90,7 +145,16 @@ export default function NewsletterApp() {
       error: true,
     });
     setToken("");
-    if (widgetId.current) window.turnstile?.reset(widgetId.current);
+    setCheckState("loading");
+    if (widgetId.current) {
+      try {
+        window.turnstile?.reset(widgetId.current);
+      } catch {
+        setCheckState("error");
+      }
+    } else {
+      setCheckState("error");
+    }
     setBusy(false);
   };
 
@@ -122,7 +186,11 @@ export default function NewsletterApp() {
             id="newsletter-name"
             type="text"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              if (status.error) setStatus({ text: "", error: false });
+            }}
+            minLength={2}
             maxLength={100}
             autoComplete="name"
             className={fieldInput}
@@ -136,7 +204,10 @@ export default function NewsletterApp() {
             id="newsletter-email"
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (status.error) setStatus({ text: "", error: false });
+            }}
             maxLength={254}
             autoComplete="email"
             spellCheck={false}
@@ -165,9 +236,18 @@ export default function NewsletterApp() {
         >
           {status.text || NOTE}
         </p>
+        {(checkState === "error" || checkState === "expired") && (
+          <button
+            type="button"
+            onClick={retryCheck}
+            className="shrink-0 rounded-lg border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[12px] font-medium text-white/85 transition hover:bg-white/[0.12]"
+          >
+            Retry check
+          </button>
+        )}
         <button
           type="submit"
-          disabled={busy || !token}
+          disabled={busy || (checkState === "loading" && !token)}
           className="shrink-0 rounded-lg bg-(--accent-btn) px-4 py-2 text-[13px] font-semibold text-(--accent-contrast) transition hover:brightness-110 disabled:opacity-50"
         >
           Subscribe

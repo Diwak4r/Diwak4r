@@ -58,7 +58,7 @@ export const POOLS: Record<string, Reply[]> = {
   ],
   coffee: [
     ["brewing... error: bloodstream already 80% caffeine.", "switching to chiya. doctor's orders."],
-    ["coffee won't fix your codebase, but here we are. ☕ dispensed."],
+    ["coffee won't fix your codebase, but here we are. dispensed."],
   ],
   chai: [
     ["one chai = one hour of productivity. you're 14 chais behind schedule."],
@@ -66,7 +66,7 @@ export const POOLS: Record<string, Reply[]> = {
   ],
   chiya: [
     ["chiya pasal down the street knows your order AND your CGPA. both are concerning."],
-    ["milk chiya, extra adrak, roadside glass. peak developer experience. dispensed. 🫖"],
+    ["milk chiya, extra adrak, roadside glass. peak developer experience. dispensed."],
   ],
   momo: [
     ["ordering momo... jhol or chilli?", "wrong answer changes everything, choose wisely."],
@@ -185,7 +185,7 @@ export const POOLS: Record<string, Reply[]> = {
     ["you've watched the same recipe reel 5 times. you will never cook it. we both know."],
   ],
   insta: [
-    ["posting 'grind mode 💪' stories from bed is a lifestyle and you're living it."],
+    ["posting 'grind mode' stories from bed is a lifestyle and you're living it."],
     ["your story views are down 12%. the algorithm is also tired of you."],
   ],
   valorant: [
@@ -251,7 +251,7 @@ export const POOLS: Record<string, Reply[]> = {
     ["error: outside not found. have you tried opening a window? (a real one.)"],
   ],
   "sudo make me a sandwich": [
-    ["okay. 🥪 (with great power comes great sandwiches.)"],
+    ["okay. (with great power comes great sandwiches.)"],
   ],
   "make me a sandwich": [
     ["what? make it yourself. (try sudo.)"],

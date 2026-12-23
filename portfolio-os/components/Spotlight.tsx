@@ -125,25 +125,25 @@ export default function Spotlight({
             animate={{ opacity: 1, scale: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, scale: 0.98, x: "-50%", transition: { duration: 0.1 } }}
             transition={{ type: "spring", stiffness: 450, damping: 32 }}
-            className="bar-chrome fixed left-1/2 top-[16%] z-[55] w-[560px] max-w-[92vw] overflow-hidden rounded-xl border border-white/[0.12] shadow-[0_30px_80px_rgba(0,0,0,0.6)]"
+            className="bar-chrome fixed left-1/2 top-[16%] z-[55] w-[560px] max-w-[92vw] overflow-hidden rounded-xl border border-(--chrome-border) shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
             role="dialog"
             aria-label="Spotlight search"
           >
             <div className="flex items-center gap-2.5 px-4">
-              <MagnifyingGlass size={19} className="shrink-0 text-white/50" />
+              <MagnifyingGlass size={19} className="shrink-0 text-(--chrome-ink-muted)" />
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onKeyDown}
                 placeholder="Spotlight Search"
-                className="min-w-0 flex-1 bg-transparent py-3.5 text-[16px] text-white/90 outline-none placeholder:text-white/35"
+                className="min-w-0 flex-1 bg-transparent py-3.5 text-[16px] text-(--chrome-ink) outline-none placeholder:text-(--chrome-ink-subtle)"
                 aria-label="Search apps, projects, and posts"
               />
             </div>
 
             {results.length > 0 ? (
-              <div className="os-scroll max-h-[320px] overflow-y-auto border-t border-white/[0.08] py-1.5">
+              <div className="os-scroll max-h-[320px] overflow-y-auto border-t border-(--chrome-divider) py-1.5">
                 {results.map((r, i) => (
                   <button
                     key={r.key}
@@ -152,19 +152,19 @@ export default function Spotlight({
                     className={`flex w-full items-center gap-2.5 px-3.5 py-[7px] text-left text-[13px] ${
                       i === sel
                         ? "bg-(--accent-btn) text-(--accent-contrast)"
-                        : "text-white/80"
+                        : "text-(--chrome-ink)"
                     }`}
                   >
                     <r.icon size={16} weight="fill" className="shrink-0" />
                     <span className="min-w-0 flex-1 truncate">{r.label}</span>
-                    <span className={i === sel ? "opacity-70" : "text-white/35"}>
+                    <span className={i === sel ? "opacity-75" : "text-(--chrome-ink-subtle)"}>
                       {r.sub}
                     </span>
                   </button>
                 ))}
               </div>
             ) : (
-              <p className="border-t border-white/[0.08] px-4 py-3 text-[13px] text-white/40">
+              <p className="border-t border-(--chrome-divider) px-4 py-3 text-[13px] text-(--chrome-ink-muted)">
                 No results for &ldquo;{query}&rdquo;
               </p>
             )}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Copy, Desktop, DeviceMobile, Check } from "@phosphor-icons/react";
+import { APPS } from "@/lib/apps";
 
 const DISMISSED_KEY = "dios-mobile-guide-dismissed";
 
@@ -78,7 +79,7 @@ export default function MobileExperienceGate({ onContinue }: { onContinue: () =>
 
         <div className="mt-6 grid grid-cols-3 gap-2" aria-label="Desktop-only highlights">
           {[
-            ["19", "apps"],
+            [String(APPS.length), "apps"],
             ["Multi", "window"],
             ["⌘ K", "Spotlight"],
           ].map(([value, label]) => (

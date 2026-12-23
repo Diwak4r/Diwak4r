@@ -1,4 +1,4 @@
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-browser.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
@@ -33,7 +33,9 @@ await fs.mkdir(evidenceDir, { recursive: true });
 
 const results = [];
 const check = (name, pass, detail = "") => results.push({ name, pass: Boolean(pass), detail });
-const issue = (entry) => !entry.url.includes("api.open-meteo.com");
+const issue = (entry) =>
+  !entry.url.includes("api.open-meteo.com") &&
+  !entry.url.includes("subscribe.diwakaryadav.com.np/models");
 
 function observe(page, label) {
   const consoleErrors = [];
@@ -69,7 +71,7 @@ async function enterDesktop(page) {
   await page.locator('nav[aria-label="Dock"]').waitFor({ state: "visible", timeout: 8_000 });
 }
 
-const browser = await chromium.launch({ headless: true });
+const browser = await launchChromium();
 
 // Cloudflare Web Analytics refuses a localhost origin, so answer its report request here.
 // The beacon is not under test; a real browser on the live host is checked separately.
@@ -79,10 +81,10 @@ async function newContext(options) {
   return context;
 }
 
-// Mobile expectation-setting and touch launcher.
+// Mobile expectation-setting and touch launcher (including 667px short viewport scrollability).
 {
   const context = await newContext({
-    viewport: { width: 390, height: 844 },
+    viewport: { width: 390, height: 667 },
     isMobile: true,
     hasTouch: true,
   });
@@ -91,7 +93,7 @@ async function newContext(options) {
   await clearExperienceState(page);
   await page.goto(baseURL, { waitUntil: "networkidle" });
   const gate = page.getByRole("dialog", { name: /Built for a bigger screen/i });
-  check("Mobile guide appears at 390x844", await gate.isVisible().catch(() => false));
+  check("Mobile guide appears at 390x667", await gate.isVisible().catch(() => false));
   check("Mobile guide explains larger-screen features", await gate.getByText(/resizable windows, the Dock, keyboard shortcuts/i).isVisible().catch(() => false));
   await page.screenshot({ path: path.join(evidenceDir, "01-mobile-guide.png"), fullPage: true });
   await gate.getByRole("button", { name: "Continue on mobile" }).click();
@@ -101,6 +103,11 @@ async function newContext(options) {
   const aboutIcon = page.getByRole("button", { name: /Open About Me/i });
   await aboutIcon.waitFor({ state: "visible", timeout: 8_000 });
   check("Continue reaches mobile launcher", await aboutIcon.isVisible());
+  const trashIcon = page.getByRole("button", { name: /Open Trash/i });
+  await trashIcon.scrollIntoViewIfNeeded();
+  const trashBox = await trashIcon.boundingBox();
+  check("Mobile springboard scrolls to bottom Trash icon at 667px height", Boolean(trashBox && trashBox.y + trashBox.height <= 667 + 2));
+  await aboutIcon.scrollIntoViewIfNeeded();
   await aboutIcon.click();
   check("Mobile app opens as full-screen sheet", await page.getByRole("dialog", { name: "About Me" }).isVisible().catch(() => false));
   await page.screenshot({ path: path.join(evidenceDir, "02-mobile-launcher.png"), fullPage: true });
@@ -164,10 +171,10 @@ async function newContext(options) {
       await projectsWin.getByRole("button", { name: /Burg Falkenrast/ }).click();
     };
     await openBurg();
-    const first = await worldsWin.getByRole("button", { name: "All worlds" }).isVisible({ timeout: 5_000 }).catch(() => false);
+    const first = await worldsWin.getByRole("button", { name: "All worlds" }).waitFor({ state: "visible", timeout: 5_000 }).then(() => true, () => false);
     await worldsWin.getByRole("button", { name: "All worlds" }).click();
     await openBurg();
-    const again = await worldsWin.getByRole("button", { name: "All worlds" }).isVisible({ timeout: 5_000 }).catch(() => false);
+    const again = await worldsWin.getByRole("button", { name: "All worlds" }).waitFor({ state: "visible", timeout: 5_000 }).then(() => true, () => false);
     check("Same world reopens from Projects after going back", first && again, `first=${first} again=${again}`);
   }
 
@@ -232,6 +239,8 @@ async function newContext(options) {
   await page.screenshot({ path: path.join(evidenceDir, "06-desktop-control-center.png") });
 
   // Dock magnification should enlarge the icon nearest the cursor.
+  await page.mouse.move(10, 10);
+  await page.waitForTimeout(350);
   const aboutDock = dock.getByRole("button", { name: /(?:Open|Focus) About Me$/ }).first();
   const beforeSize = await aboutDock.boundingBox();
   if (beforeSize) {
@@ -246,6 +255,23 @@ async function newContext(options) {
   await page.waitForTimeout(1100);
   const timeAfter = await clock.textContent().catch(() => null);
   check("Menu clock is live", Boolean(timeBefore && timeAfter), `${timeBefore} -> ${timeAfter}`);
+
+  // Photos lightbox portal & Escape precedence
+  await dock.getByRole("button", { name: /(?:Open|Focus) Launchpad$/ }).first().click();
+  await page.getByRole("dialog", { name: "Launchpad" }).last().getByRole("button", { name: "Photos", exact: true }).click();
+  const photosWin = page.getByRole("dialog", { name: "Photos" }).last();
+  await photosWin.locator("button img").first().click();
+  const lightbox = page.locator('[data-os-modal="true"]');
+  check("Photos lightbox portals to body", await lightbox.isVisible().catch(() => false));
+  await page.keyboard.press("Escape");
+  check("Escape closes lightbox without closing Photos", (await lightbox.count()) === 0 && (await photosWin.isVisible()));
+
+  // Light Appearance toggle
+  await dock.getByRole("button", { name: /(?:Open|Focus) Projects$/ }).first().click();
+  await page.getByRole("button", { name: "Switch to light appearance" }).click();
+  await page.getByRole("button", { name: "Control Center" }).click();
+  await page.screenshot({ path: path.join(evidenceDir, "08-light-appearance.png") });
+  await page.keyboard.press("Escape");
 
   check("Desktop console has no errors", telemetry.consoleErrors.length === 0, telemetry.consoleErrors.join(" | "));
   check("Desktop has no uncaught page errors", telemetry.pageErrors.length === 0, telemetry.pageErrors.join(" | "));

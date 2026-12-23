@@ -2,28 +2,20 @@
 
 export const profile = {
   name: "Diwakar Ray Yadav",
-  role: "Growth Intern at Springbase AI",
+  role: "Product Experience QA, Product Tester, and Alpha Tester at Springbase AI",
   location: "Kathmandu, Nepal",
   email: "diwak4r.comp@gmail.com",
   /** One line, same as the hero on the classic site. */
   intro:
-    "I'm a BIT student in Kathmandu. I test new AI models by building things with them, and I work on growth at Springbase AI.",
+    "I test AI products at Springbase AI and build my own from Kathmandu. I made Nepal AI Gateway, a free AI API for developers in Nepal who can't pay with an international card.",
   story: [
-    "My first job had nothing to do with AI. I worked in an office in Kathmandu, handling NEPSE share trading for a few accounts and keeping the CCTV system running.",
-    "But I've always loved tinkering and exploring. So when AI came along, I started playing with it, and I never really stopped.",
-    "That curiosity took me to The Mindsnack, an AI startup here in Kathmandu. I helped people find them on Google and in AI search, and I rebuilt their website.",
-    "Along the way, I noticed a problem. Most developers in Nepal can't pay for AI tools, because they don't have international cards. So I built Nepal AI Gateway, an AI API made for them. Right now it gives developers a free API for a stealth model, no card needed.",
-    "Today I study BIT, work as a Growth Intern at Springbase AI, and contribute to open source. On the side, I'm learning Python through CS50P.",
-    "When a new AI model drops, I test it by building something, like a whole castle in one HTML file, and share it on X.",
+    "My first job had nothing to do with AI. I worked in an office in Kathmandu, handling NEPSE share trading for a few accounts and keeping the CCTV system running. When AI came along, I started tinkering with it, and I never really stopped.",
+    "That took me to The Mindsnack, an AI startup here in Kathmandu. I helped people find them on Google and in AI search, and I rebuilt their website.",
+    "Along the way I noticed a problem. Most developers in Nepal can't pay for AI tools, because they don't have international cards. So I built Nepal AI Gateway, a free AI API that needs no card.",
+    "Now I work at Springbase AI as a Product Experience QA, product tester, and alpha tester. I test AI products, LLM apps, agents, and workflows, then report bugs, unclear steps, and product gaps.",
+    "When a new AI model drops, I test it by building something, like a whole castle in one HTML file. I also contribute to open source.",
   ],
-  exploring: [
-    "AI Agents",
-    "Model Testing",
-    "SEO + AEO",
-    "AI Workflows",
-    "Browser Automation",
-    "Three.js Worlds",
-  ],
+  exploring: ["AI agents", "Model testing", "AI search", "Browser automation", "Three.js worlds"],
 };
 
 export const socials = [
@@ -35,25 +27,25 @@ export const socials = [
 
 export const experience = [
   {
-    role: "Growth Intern",
+    role: "Product Experience QA, Product Tester, and Alpha Tester",
     org: "Springbase AI",
-    period: "Sep 2026 - Present",
+    period: "Dec 2026 - Present",
     detail:
-      "Organic growth: community distribution, AI directory listings, content, and referral tracking.",
+      "I test AI products, LLM apps, agents, and workflows, then report bugs, unclear steps, and product gaps.",
   },
   {
     role: "AI Growth Strategist",
     org: "The Mindsnack",
     period: "Jun - Sep 2026",
     detail:
-      "Worked on how the company shows up in Google and AI search (SEO and AEO), and rebuilt its website.",
+      "I worked on how the company shows up in Google and AI search (SEO and AEO), and rebuilt its website.",
   },
   {
     role: "Executive Assistant & IT Operations",
     org: "MC Group of Companies",
     period: "2024 - Early 2026",
     detail:
-      "Ran the daily office work: email, Excel reports, and documents. Fixed PC and WiFi problems and handled NEPSE / TMS tasks. This is where I started using AI to work faster.",
+      "I ran the daily office work, fixed PC and WiFi problems, and handled NEPSE and TMS tasks. This is where I started using AI to work faster.",
   },
 ];
 
@@ -77,45 +69,16 @@ export const education = [
 
 export const skillGroups = [
   {
-    group: "Building",
-    items: [
-      "HTML, CSS & JavaScript",
-      "Three.js",
-      "React & Next.js",
-      "Cloudflare Workers",
-      "Supabase",
-      "PowerShell",
-      "Git & GitHub",
-    ],
+    group: "AI",
+    items: ["Product and model testing", "LLM APIs", "Agent workflows", "Browser automation"],
   },
   {
-    group: "Working with AI",
-    items: [
-      "Testing new models",
-      "Building with coding agents",
-      "LLM APIs & gateways",
-      "Agent workflows",
-      "Browser automation",
-    ],
+    group: "Building",
+    items: ["JavaScript", "React", "Next.js", "Three.js", "Cloudflare Workers", "Supabase", "PowerShell"],
   },
   {
     group: "Growth",
-    items: ["SEO & AEO", "Community distribution", "Content", "Referral tracking"],
-  },
-  {
-    group: "CS foundations",
-    items: [
-      "C & C++",
-      "Java",
-      "Python (learning)",
-      "Data structures",
-      "Operating systems",
-      "ESP32 / Arduino",
-    ],
-  },
-  {
-    group: "Office & IT",
-    items: ["Excel reporting", "PC & network support", "NEPSE / TMS"],
+    items: ["SEO and AI search (AEO)", "Content"],
   },
 ];
 
@@ -180,6 +143,28 @@ const REMOTE_SANDBOX = "allow-scripts allow-same-origin allow-pointer-lock allow
 
 export const worlds: World[] = [
   {
+    id: "kathmandu",
+    name: "Kathmandu, Above the Rooftops",
+    description:
+      "My city from a rooftop: a white stupa, prayer flags, butter lamps, and sky lanterns. Drag to look around, and switch between night, sunrise, and day.",
+    tags: ["Three.js", "GPT-6.3 Astra"],
+    image: "/images/builds/kathmandu.webp",
+    src: "https://kathmandu-cinematic.netlify.app/",
+    href: "https://kathmandu-cinematic.netlify.app/",
+    sandbox: REMOTE_SANDBOX,
+  },
+  {
+    id: "elephant-velodrome",
+    name: "Elephant Stunt Velodrome",
+    description:
+      "An elephant on a red bicycle that does wheelies, backflips, and tire drifts. Steer it yourself, or press 1 to 8 for a stunt.",
+    tags: ["Three.js", "Antigravity swarm"],
+    image: "/images/builds/elephant-velodrome.webp",
+    src: "https://elephant-bicycle-diwak4r.netlify.app/",
+    href: "https://elephant-bicycle-diwak4r.netlify.app/",
+    sandbox: REMOTE_SANDBOX,
+  },
+  {
     id: "burg-falkenrast",
     name: "Burg Falkenrast",
     description:
@@ -229,6 +214,78 @@ const BLOG = "https://www.diwakaryadav.com.np/blog";
 
 /** Every post on the classic blog, newest first. */
 export const posts = [
+  {
+    title: "When Building Gets Faster Than Planning",
+    category: "Reading Notes",
+    excerpt: "What Boris Cherny's essay claims, where it is limited, and what faster building means for people who test products.",
+    date: "December 2026",
+    readTime: "4 min read",
+    href: `${BLOG}/software-singularity-notes/`,
+  },
+  {
+    title: "AI Art Gets Good When You Sweat the Details",
+    category: "AI & Creativity",
+    excerpt: "Five creative AI projects from a thread by Thariq, two builds of mine, and how to get past the first draft.",
+    date: "December 2026",
+    readTime: "4 min read",
+    href: `${BLOG}/ai-art-details/`,
+  },
+  {
+    title: "A Source Note on Math Prerequisites",
+    category: "Reading Notes",
+    excerpt: "A credited summary of Lelouch's 2024 essay on math study and prior knowledge.",
+    date: "December 2026",
+    readTime: "5 min read",
+    href: `${BLOG}/source-note-math-prerequisites/`,
+  },
+  {
+    title: "AI Agent or Simple Workflow? Choose the Right Tool",
+    category: "AI & Strategy",
+    excerpt: "Learn when a fixed workflow fits better than an AI agent, and when flexible decisions justify an agent.",
+    date: "December 2026",
+    readTime: "6 min read",
+    href: `${BLOG}/ai-agent-vs-workflow/`,
+  },
+  {
+    title: "Prompt Injection in AI Agents: Treat Tool Results as Untrusted",
+    category: "AI & Security",
+    excerpt: "See how instructions inside web pages and files can steer an agent, and how to limit the effect.",
+    date: "December 2026",
+    readTime: "6 min read",
+    href: `${BLOG}/prompt-injection-ai-agents/`,
+  },
+  {
+    title: "When Should an AI Agent Ask Before It Acts?",
+    category: "AI & Safety",
+    excerpt: "Set approval rules for agents that can send messages, edit records, spend money, or affect people.",
+    date: "December 2026",
+    readTime: "6 min read",
+    href: `${BLOG}/human-approval-ai-agent/`,
+  },
+  {
+    title: "Context Engineering for AI Agents: What to Include",
+    category: "AI & Agents",
+    excerpt: "Choose the instructions, facts, memory, and tools an agent needs for its next decision.",
+    date: "December 2026",
+    readTime: "6 min read",
+    href: `${BLOG}/context-for-ai-agent/`,
+  },
+  {
+    title: "AI Agent Evaluation Beyond a Good Demo",
+    category: "AI & QA",
+    excerpt: "Use repeatable tasks, edge cases, human review, and clear pass or fail rules to check an agent.",
+    date: "December 2026",
+    readTime: "6 min read",
+    href: `${BLOG}/evaluate-ai-agent/`,
+  },
+  {
+    title: "How to Prompt an AI Agent to Reach a Goal",
+    category: "AI & Prompting",
+    excerpt: "A prompt frame for a clear goal, useful context, safe tools, and a test for completion.",
+    date: "November 2026",
+    readTime: "6 min read",
+    href: `${BLOG}/prompt-ai-agent-goal/`,
+  },
   {
     title: "GPT-6, Claude 5.5, Gemini 4: The October 2026 Model Rush, Explained",
     category: "AI & Models",

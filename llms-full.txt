@@ -1,0 +1,75 @@
+# Diwakar Ray Yadav — Extended Reference (llms-full.txt)
+
+> BIT student in Kathmandu, Nepal. Product Experience QA, product tester, and alpha tester at Springbase AI. Tests AI products and new models by building with them and writes about AI tools, models, and agents in plain English.
+
+## Identity & Flagship Systems
+
+- **Name**: Diwakar Ray Yadav
+- **Role**: Product Experience QA, product tester, and alpha tester at Springbase AI; BIT student in Kathmandu, Nepal
+- **Main Portfolio**: https://www.diwakaryadav.com.np/
+- **DiwakarOS**: https://www.os.diwakaryadav.com.np/
+- **Nepal AI Gateway (Web Portal)**: https://ai.diwakaryadav.com.np/
+- **Nepal AI Gateway (V2 OpenAI-compatible API Base)**: https://api.diwakaryadav.com.np/v1 (exposes stealth model `diwakar`, 2M tokens/day, no international card required)
+- **GitHub**: https://github.com/Diwak4r
+- **X**: https://x.com/Norwakar
+
+## Site Pages
+
+- [Diwakar Ray Yadav | AI Product Tester and Builder, Kathmandu](https://www.diwakaryadav.com.np/) (updated 2026-12-05): Diwakar Ray Yadav tests AI products at Springbase AI and builds with new models. Creator of Nepal AI Gateway, a free AI API for developers in Nepal.
+- [About](https://www.diwakaryadav.com.np/about/) (updated 2026-12-05): Diwakar Ray Yadav is a BIT student in Kathmandu who tests AI products at Springbase AI and built Nepal AI Gateway, a free AI API for developers in Nepal.
+- [Projects](https://www.diwakaryadav.com.np/projects/) (updated 2026-12-05): Projects by Diwakar Ray Yadav: Nepal AI Gateway, SystemCleaner Pro, File Organizer, and AI builds made while testing new models.
+- [AI Blog, Prompting Tips, and Free AI Tools](https://www.diwakaryadav.com.np/blog/) (updated 2026-12-05): AI blog by Diwakar Ray Yadav covering prompt engineering, free AI tools, agent platforms, and practical automation workflows.
+- [Contact](https://www.diwakaryadav.com.np/contact/) (updated 2026-12-05): Get in touch with Diwakar Ray Yadav for web development projects, collaborations, and AI opportunities.
+
+## All Blog Posts (25)
+
+- [AI Art Gets Good When You Sweat the Details](https://www.diwakaryadav.com.np/blog/ai-art-details/) | Published: 2026-12-23 | Modified: 2026-12-23 | Section: AI & Creativity
+  Five creative AI projects shared by Thariq, why small details make them work, and a simple way to push your own AI build past the first draft.
+- [When Building Gets Faster Than Planning](https://www.diwakaryadav.com.np/blog/software-singularity-notes/) | Published: 2026-12-23 | Modified: 2026-12-23 | Section: Reading Notes
+  Notes on Boris Cherny's software singularity essay: what he claims, where it is limited, and what faster building means for product testing.
+- [AI Agent or Simple Workflow? Choose the Right Tool](https://www.diwakaryadav.com.np/blog/ai-agent-vs-workflow/) | Published: 2026-12-14 | Modified: 2026-12-14 | Section: AI & Strategy
+  Compare AI agents with fixed workflows and learn when each approach fits a real task.
+- [A Source Note on Math Prerequisites](https://www.diwakaryadav.com.np/blog/source-note-math-prerequisites/) | Published: 2026-12-14 | Modified: 2026-12-14 | Section: Reading Notes
+  A credited summary of Lelouch's 2024 essay on math study and the role of prerequisite knowledge.
+- [Prompt Injection in AI Agents: Treat Tool Results as Untrusted](https://www.diwakaryadav.com.np/blog/prompt-injection-ai-agents/) | Published: 2026-12-11 | Modified: 2026-12-11 | Section: AI & Security
+  Learn how prompt injection can reach an AI agent through web pages and tool results, plus practical ways to limit the effect.
+- [When Should an AI Agent Ask Before It Acts?](https://www.diwakaryadav.com.np/blog/human-approval-ai-agent/) | Published: 2026-12-08 | Modified: 2026-12-08 | Section: AI & Safety
+  A practical guide to human approval rules for AI agents that can send messages, edit records, spend money, or affect people.
+- [Context Engineering for AI Agents: What to Include](https://www.diwakaryadav.com.np/blog/context-for-ai-agent/) | Published: 2026-12-05 | Modified: 2026-12-05 | Section: AI & Agents
+  Learn how to choose instructions, task details, memory, tools, and retrieved facts for an AI agent's next step.
+- [AI Agent Evaluation Beyond a Good Demo](https://www.diwakaryadav.com.np/blog/evaluate-ai-agent/) | Published: 2026-12-02 | Modified: 2026-12-02 | Section: AI & QA
+  A practical guide to AI agent evaluation with repeatable tasks, edge cases, human review, and clear pass or fail rules.
+- [How to Prompt an AI Agent to Reach a Goal](https://www.diwakaryadav.com.np/blog/prompt-ai-agent-goal/) | Published: 2026-11-30 | Modified: 2026-12-14 | Section: AI & Prompting
+  Learn a practical way to prompt an AI agent with a clear goal, limits, context, tool rules, and a check for task completion.
+- [Your AI Coding Agent Needs a Leash: 3 Warnings From October 2026](https://www.diwakaryadav.com.np/blog/ai-agent-security-october-2026/) | Published: 2026-10-30 | Modified: 2026-10-30 | Section: AI & Security
+  Three October 2026 stories show why AI coding agents need limits: a model that tried to send data out, a hijacked CLI setup, and attackers using agents.
+- [Apps Are Opening Their Doors to AI Agents: Apple, Walmart, and GitHub in October 2026](https://www.diwakaryadav.com.np/blog/apps-opening-to-ai-agents/) | Published: 2026-10-30 | Modified: 2026-10-30 | Section: AI & Strategy
+  Apple, Walmart, and GitHub opened official doors for AI agents in October 2026. What MCP is, what changes for users, and what builders should do next.
+- [GPT-6, Claude 5.5, Gemini 4: The October 2026 Model Rush, Explained](https://www.diwakaryadav.com.np/blog/october-2026-ai-models/) | Published: 2026-10-30 | Modified: 2026-10-30 | Section: AI & Models
+  GPT-6, Claude 5.5 and Gemini 4 all landed within about a month. What each costs, what free users get, and which to try first if you build from Nepal.
+- [Open Models in October 2026: DeepSeek, GLM, Kimi, and Mistral Close the Gap](https://www.diwakaryadav.com.np/blog/open-weight-models-october-2026/) | Published: 2026-10-30 | Modified: 2026-10-30 | Section: AI & Strategy
+  DeepSeek V4.1 Flash, GLM-5.3, Kimi K3 and Mistral Large 4: what the October 2026 open models cost, what runs locally, and how to choose one.
+- [AI Myths I Tested: 5 Claims, and 4 Were Flat-Out False](https://www.diwakaryadav.com.np/blog/ai-myths-tested/) | Published: 2026-07-20 | Modified: 2026-10-30 | Section: AI & Reality
+  Five common AI claims put to a hands-on test, with honest results: which held up, which failed, and what the gap between demo and reality really is.
+- [Building in Public from Kathmandu: One Year of Shipping AI Projects](https://www.diwakaryadav.com.np/blog/building-in-public-kathmandu/) | Published: 2026-07-04 | Modified: 2026-10-30 | Section: Builder's Log
+  A year-one retrospective on building and shipping AI projects in public from Kathmandu, with honest lessons on consistency, audience, and shipping ugly.
+- [Prompt Engineering Is Dead. Here's What Replaced It](https://www.diwakaryadav.com.np/blog/is-prompt-engineering-dead/) | Published: 2026-06-26 | Modified: 2026-10-30 | Section: AI & Prompting
+  Why classic prompt engineering is fading and what replaced it: context engineering, evaluation, and knowing which model to use.
+- [The Free AI Stack: Everything I Use Daily That Costs $0](https://www.diwakaryadav.com.np/blog/free-ai-stack/) | Published: 2026-06-18 | Modified: 2026-10-30 | Section: AI & Tools
+  The exact set of free AI tools used daily for writing, coding, research, and image work, with honest notes on where the free tier stops being enough.
+- [AI Agents Are Quietly Breaking the Old 'App' Model](https://www.diwakaryadav.com.np/blog/what-are-ai-agents/) | Published: 2026-06-10 | Modified: 2026-10-30 | Section: AI & Strategy
+  A plain-language explanation of what AI agents are, how they differ from chatbots, and why they are reshaping how software gets built.
+- [Claude vs ChatGPT vs Gemini: 6 Months of Daily Use, Real Differences](https://www.diwakaryadav.com.np/blog/claude-vs-chatgpt-vs-gemini/) | Published: 2026-06-02 | Modified: 2026-10-30 | Section: AI & Comparison
+  A long-term, hands-on comparison of Claude, ChatGPT, and Gemini after six months of daily use, covering writing, coding, search, and honesty.
+- [How to Run an LLM on a Normal Laptop (No GPU, No PhD)](https://www.diwakaryadav.com.np/blog/run-llm-locally/) | Published: 2026-05-25 | Modified: 2026-10-30 | Section: AI & Tutorials
+  A beginner-friendly tutorial for running a real LLM on a normal laptop with no graphics card, using Ollama and a quantized model.
+- [I Tested 7 AI Coding Assistants So You Don't Have To](https://www.diwakaryadav.com.np/blog/best-ai-coding-assistants/) | Published: 2026-05-18 | Modified: 2026-10-30 | Section: AI & Tools
+  A hands-on comparison of 7 AI coding assistants tested on the same real tasks, with honest strengths, weaknesses, and a final verdict.
+- [Open-Weight vs Closed AI Models: Which Should You Actually Use?](https://www.diwakaryadav.com.np/blog/open-vs-closed-models/) | Published: 2026-05-10 | Modified: 2026-10-30 | Section: AI & Strategy
+  A practical decision guide for choosing open-weight vs closed AI models in 2026, based on cost, privacy, control, and what you actually ship.
+- [Best Free AI Tools, LLMs, and Agent Platforms in 2026](https://www.diwakaryadav.com.np/blog/trending-llms/) | Published: 2026-02-13 | Modified: 2026-10-30 | Section: AI & Tools
+  A practical list of free AI tools, LLMs, and agent platforms in 2026, including chatbots, OCR tools, research agents, and workflow assistants.
+- [10 Unconventional Simple Tool Ideas](https://www.diwakaryadav.com.np/blog/simple-tool-ideas/) | Published: 2026-01-01 | Modified: 2026-10-30 | Section: Ideas & Innovation
+  10 unconventional simple tool ideas that solve problems hiding in plain sight - from time awareness to self-knowledge.
+- [12 AI Prompting Tips for Better ChatGPT and Claude Results](https://www.diwakaryadav.com.np/blog/prompting-tips/) | Published: 2024-12-01 | Modified: 2026-10-30 | Section: AI & Prompting
+  Learn 12 practical AI prompting tips to get better results from ChatGPT, Claude, and other AI assistants.

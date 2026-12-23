@@ -2,23 +2,59 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.diwakaryadav.com.np/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.diwakaryadav.com.np/about/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.diwakaryadav.com.np/projects/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.diwakaryadav.com.np/blog/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.diwakaryadav.com.np/contact/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://www.diwakaryadav.com.np/blog/ai-art-details/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://www.diwakaryadav.com.np/blog/software-singularity-notes/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://www.diwakaryadav.com.np/blog/ai-agent-vs-workflow/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.diwakaryadav.com.np/blog/source-note-math-prerequisites/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.diwakaryadav.com.np/blog/prompt-injection-ai-agents/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://www.diwakaryadav.com.np/blog/human-approval-ai-agent/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.diwakaryadav.com.np/blog/context-for-ai-agent/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://www.diwakaryadav.com.np/blog/evaluate-ai-agent/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.diwakaryadav.com.np/blog/prompt-ai-agent-goal/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://www.diwakaryadav.com.np/blog/ai-agent-security-october-2026/</loc>
@@ -34,10 +70,6 @@
   </url>
   <url>
     <loc>https://www.diwakaryadav.com.np/blog/open-weight-models-october-2026/</loc>
-    <lastmod>2026-10-30</lastmod>
-  </url>
-  <url>
-    <loc>https://www.diwakaryadav.com.np/blog/simple-tool-ideas/</loc>
     <lastmod>2026-10-30</lastmod>
   </url>
   <url>
@@ -78,6 +110,10 @@
   </url>
   <url>
     <loc>https://www.diwakaryadav.com.np/blog/trending-llms/</loc>
+    <lastmod>2026-10-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.diwakaryadav.com.np/blog/simple-tool-ideas/</loc>
     <lastmod>2026-10-30</lastmod>
   </url>
   <url>

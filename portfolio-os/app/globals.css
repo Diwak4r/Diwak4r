@@ -22,16 +22,31 @@
 
 /* Filled controls: background + readable label color, tuned per tone so
    light accents (yellow, orange, green) get dark text like real macOS.
-   --chrome-ink: text that sits directly on window/menu/dock chrome, so it
-   flips with the light/dark appearance even though app interiors stay dark. */
+   --chrome-ink and siblings follow the light/dark appearance on window/menu/dock
+   chrome and popovers, while app interiors keep their own dark design. */
 :root {
   --accent-btn: #0071e3;
   --accent-contrast: #ffffff;
-  --chrome-ink: #ffffff;
+  --chrome-ink: rgb(255 255 255 / 0.92);
+  --chrome-ink-muted: rgb(255 255 255 / 0.62);
+  --chrome-ink-subtle: rgb(255 255 255 / 0.42);
+  --chrome-surface: rgb(255 255 255 / 0.08);
+  --chrome-surface-hover: rgb(255 255 255 / 0.14);
+  --chrome-border: rgb(255 255 255 / 0.12);
+  --chrome-divider: rgb(255 255 255 / 0.08);
+  --chrome-indicator: rgb(255 255 255 / 0.72);
+  --menubar-ink: #ffffff;
 }
 
 [data-appearance="light"] {
   --chrome-ink: #1d1d1f;
+  --chrome-ink-muted: rgb(29 29 31 / 0.68);
+  --chrome-ink-subtle: rgb(29 29 31 / 0.48);
+  --chrome-surface: rgb(0 0 0 / 0.055);
+  --chrome-surface-hover: rgb(0 0 0 / 0.1);
+  --chrome-border: rgb(0 0 0 / 0.12);
+  --chrome-divider: rgb(0 0 0 / 0.09);
+  --chrome-indicator: rgb(29 29 31 / 0.72);
 }
 
 [data-tone="purple"] {
@@ -177,9 +192,15 @@ body {
 }
 
 .bar-chrome {
-  background: rgb(26 26 30 / 0.62);
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  background: rgb(26 26 30 / 0.72);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: var(--chrome-ink);
+  text-shadow: none;
+}
+
+.bar-chrome svg {
+  filter: none;
 }
 
 /* The dock floats: lighter tint, heavier blur, real vibrancy */
@@ -196,13 +217,13 @@ body {
 
 /* macOS 27 menu bar: no background of its own. Titles float on the wallpaper
    in white (the wallpapers here are dark-to-mid), with a soft shade so a
-   bright patch of sky never swallows them. */
+   bright patch of sky never swallows them. Popovers inside .bar-chrome keep
+   appearance-aware --chrome-ink rather than forcing white. */
 .menubar-clear {
-  --chrome-ink: #ffffff;
   background: transparent;
   text-shadow: 0 0 6px rgb(0 0 0 / 0.45), 0 1px 1px rgb(0 0 0 / 0.25);
 }
-.menubar-clear svg {
+.menubar-clear .menubar-btn svg {
   filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.4));
 }
 
@@ -218,18 +239,19 @@ body {
 }
 
 [data-appearance="light"] .bar-chrome {
-  background: rgb(250 250 252 / 0.68);
+  background: rgb(250 250 252 / 0.86);
 }
 [data-appearance="light"] .dock-chrome {
-  background: rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / 0.58);
 }
 [data-appearance="light"] .dock-tip {
-  background: rgb(255 255 255 / 0.9);
-  border-color: rgb(0 0 0 / 0.08);
+  background: rgb(255 255 255 / 0.94);
+  border-color: rgb(0 0 0 / 0.1);
+  color: var(--chrome-ink);
 }
 [data-appearance="light"] .dock-tip::after {
-  border-right-color: rgb(0 0 0 / 0.08);
-  border-bottom-color: rgb(0 0 0 / 0.08);
+  border-right-color: rgb(0 0 0 / 0.1);
+  border-bottom-color: rgb(0 0 0 / 0.1);
 }
 
 /* Solid chrome: the OS respects the system preference, and the same rules
@@ -267,9 +289,9 @@ body {
   text-shadow: none;
 }
 [data-appearance="light"][data-transparency="off"] .menubar-clear {
-  --chrome-ink: #1d1d1f;
+  --menubar-ink: #1d1d1f;
 }
-[data-transparency="off"] .menubar-clear svg {
+[data-transparency="off"] .menubar-clear .menubar-btn svg {
   filter: none;
 }
 

@@ -6,6 +6,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { launchChromium } from "./lib/browser.mjs";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "..", "..");
 const PORT = 4198;
@@ -22,7 +23,7 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((r) => server.listen(PORT, r));
 
-const browser = await chromium.launch({ headless: true, channel: process.env.PW_CHANNEL || "chrome" });
+const browser = await launchChromium(chromium);
 let failed = 0;
 const check = (label, pass, detail = "") => {
   console.log(`${pass ? "PASS" : "FAIL"}  ${label}${pass ? "" : `  -> ${detail}`}`);

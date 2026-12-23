@@ -6,6 +6,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { launchChromium } from "./lib/browser.mjs";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "..", "..");
 const SHOTS = path.join(ROOT, ".qa-screens");
@@ -35,8 +36,8 @@ const TURNSTILE_STUB = `window.turnstile = {
 };`;
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
 
-// Uses the installed Chrome. Set PW_CHANNEL=msedge (or "chromium" after `npx playwright install`) to change it.
-const browser = await chromium.launch({ headless: true, channel: process.env.PW_CHANNEL || "chrome" });
+// Auto-resolves bundled Playwright Chromium on Linux/CI or installed Chrome/Edge locally.
+const browser = await launchChromium(chromium);
 let failed = 0;
 const check = (label, pass, detail = "") => {
   console.log(`${pass ? "PASS" : "FAIL"}  ${label}${pass ? "" : `  -> ${detail}`}`);

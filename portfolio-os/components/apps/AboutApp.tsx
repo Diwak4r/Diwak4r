@@ -62,7 +62,7 @@ function Story() {
       <div className="flex items-center gap-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/diwakar-avatar.webp"
+          src="/images/diwakar-avatar-720.webp"
           alt="Portrait of Diwakar Ray Yadav"
           width={96}
           height={96}

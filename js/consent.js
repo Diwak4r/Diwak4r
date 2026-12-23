@@ -96,6 +96,10 @@
         if (panel) { panel.remove(); panel = null; }
     }
 
+    document.addEventListener("diwakar:banner-open", function (event) {
+        if (event.detail && event.detail.who !== "consent") closePanel();
+    });
+
     function el(tag, attrs, children) {
         var node = document.createElement(tag);
         Object.keys(attrs || {}).forEach(function (k) {
@@ -106,7 +110,14 @@
     }
 
     function openPanel(focus) {
-        if (panel) return;
+        if (panel) {
+            if (focus) {
+                var firstBtn = panel.querySelector(".cns-btn");
+                if (firstBtn) firstBtn.focus();
+            }
+            return;
+        }
+        document.dispatchEvent(new CustomEvent("diwakar:banner-open", { detail: { who: "consent" } }));
         var accept = el("button", { type: "button", class: "cns-btn", text: "Accept analytics" });
         var decline = el("button", { type: "button", class: "cns-btn", text: "No thanks" });
         accept.addEventListener("click", function () { choose(true); });
@@ -124,7 +135,7 @@
     }
 
     function addFooterLinks() {
-        var box = document.querySelector(".footer .container");
+        var box = document.querySelector(".footer .footer-meta") || document.querySelector(".footer .container");
         if (!box) return;
         var line = el("p", { class: "cns-footer-line" }, [el("a", { class: "cns-footer-link", href: PRIVACY_PATH, text: "Privacy note" })]);
         if (configured) {
@@ -171,6 +182,8 @@
     window.diwakarConsent = {
         configured: configured,
         pending: function () { return configured && (readChoice() === null || !!panel); },
+        open: function () { openPanel(true); },
+        close: closePanel,
     };
 
     loadStyles();

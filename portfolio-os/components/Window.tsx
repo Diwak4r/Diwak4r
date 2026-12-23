@@ -67,19 +67,38 @@ export default function Window({
   const w = useMotionValue(initial.w);
   const h = useMotionValue(initial.h);
   const beforeMax = useRef<WindowRect | null>(null);
+  const maximizedRef = useRef(maximized);
+  maximizedRef.current = maximized;
 
-  // Clamp the preferred geometry into the actual desktop on mount.
+  // Clamp the preferred geometry into the actual desktop on mount and on browser resize.
   useEffect(() => {
     const desk = desktopRef.current;
     if (!desk || mobile) return;
-    const dw = desk.clientWidth;
-    const dh = desk.clientHeight;
-    const ww = clamp(initial.w, MIN_W, dw - 24);
-    const wh = clamp(initial.h, MIN_H, dh - 24);
-    w.set(ww);
-    h.set(wh);
-    x.set(clamp(initial.x, 12, Math.max(12, dw - ww - 12)));
-    y.set(clamp(initial.y, 8, Math.max(8, dh - wh - 12)));
+    const fitToDesktop = (useInitial: boolean) => {
+      const dw = desk.clientWidth;
+      const dh = desk.clientHeight;
+      if (!useInitial && maximizedRef.current) {
+        x.set(MAX_MARGIN);
+        y.set(MAX_MARGIN);
+        w.set(Math.max(MIN_W, dw - MAX_MARGIN * 2));
+        h.set(Math.max(MIN_H, dh - MAX_MARGIN * 2));
+        return;
+      }
+      const curW = useInitial ? initial.w : w.get();
+      const curH = useInitial ? initial.h : h.get();
+      const curX = useInitial ? initial.x : x.get();
+      const curY = useInitial ? initial.y : y.get();
+      const ww = clamp(curW, MIN_W, Math.max(MIN_W, dw - 24));
+      const wh = clamp(curH, MIN_H, Math.max(MIN_H, dh - 24));
+      w.set(ww);
+      h.set(wh);
+      x.set(clamp(curX, 12, Math.max(12, dw - ww - 12)));
+      y.set(clamp(curY, 8, Math.max(8, dh - wh - 12)));
+    };
+    fitToDesktop(true);
+    const onResize = () => fitToDesktop(false);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mobile]);
 
@@ -189,7 +208,7 @@ export default function Window({
         className="window-chrome absolute inset-x-0 bottom-0 top-1 flex flex-col overflow-hidden rounded-t-2xl"
         data-focused="true"
       >
-        <div className="relative flex h-11 shrink-0 items-center border-b border-white/[0.06] px-4">
+        <div className="relative flex h-11 shrink-0 items-center border-b border-(--chrome-divider) px-4">
           <TrafficLights
             focused
             maximized={false}
@@ -199,7 +218,7 @@ export default function Window({
             onMaximize={() => {}}
           />
           <span
-            className="absolute inset-x-0 text-center text-[13px] font-medium text-white/80"
+            className="absolute inset-x-0 text-center text-[13px] font-medium"
             style={chromeText}
           >
             {title}
@@ -266,7 +285,7 @@ export default function Window({
         <div
           onPointerDown={startDrag}
           onDoubleClick={onToggleMax}
-          className="relative flex h-10 shrink-0 items-center border-b border-white/[0.06] px-3.5"
+          className="relative flex h-10 shrink-0 items-center border-b border-(--chrome-divider) px-3.5"
         >
           <TrafficLights
             focused={focused}
@@ -277,7 +296,7 @@ export default function Window({
           />
           <span
             className={`pointer-events-none absolute inset-x-0 text-center text-[13px] font-medium ${
-              focused ? "text-white/80" : "text-white/35"
+              focused ? "opacity-90" : "opacity-45"
             }`}
             style={chromeText}
           >

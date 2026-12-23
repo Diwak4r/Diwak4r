@@ -6,6 +6,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { launchChromium } from "./lib/browser.mjs";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "..", "..");
 const PORT = 4191;
@@ -35,7 +36,7 @@ const stub = (behavior) => `window.turnstile = {
 };`;
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
 
-const browser = await chromium.launch({ headless: true, channel: process.env.PW_CHANNEL || "chrome" });
+const browser = await launchChromium(chromium);
 let failed = 0;
 const check = (label, pass, detail = "") => {
   console.log(`${pass ? "PASS" : "FAIL"}  ${label}${pass ? "" : `  -> ${detail}`}`);
@@ -67,7 +68,6 @@ async function fill(page, extra = {}) {
   await page.fill("#name", extra.name ?? "Rita");
   await page.fill("#email", extra.email ?? "rita@example.com");
   await page.selectOption("#purpose", "Freelance Work");
-  await page.fill("#subject", "A small project");
   await page.fill("#message", extra.message ?? "Hello Diwakar,\nCan we talk about a project?");
 }
 
@@ -98,7 +98,7 @@ async function fill(page, extra = {}) {
   await Promise.all([page.waitForURL(`${BASE}/thank-you/`, { timeout: 8000 }), page.click('#contact-form button[type="submit"]')]);
   check("one post to the Worker", posts.length === 1, String(posts.length));
   const p = posts[0] || {};
-  check("body has source, fields and token", p.source === "site-contact" && p.name === "Rita" && p.email === "rita@example.com" && p.purpose === "Freelance Work" && p.subject === "A small project" && p.message === "Hello Diwakar,\nCan we talk about a project?" && p.turnstile === "stub-token", JSON.stringify(p));
+  check("body has source, fields and token", p.source === "site-contact" && p.name === "Rita" && p.email === "rita@example.com" && p.purpose === "Freelance Work" && p.subject === "Freelance Work" && p.message === "Hello Diwakar,\nCan we talk about a project?" && p.turnstile === "stub-token", JSON.stringify(p));
   check("honeypot is sent empty", p.website === "", JSON.stringify(p.website));
   check("nothing went to formsubmit.co", blocked.length === 0, blocked.join(","));
   check("no console errors", errors.length === 0, errors.join(" | "));

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowCounterClockwise, Trash } from "@phosphor-icons/react";
+import { ArrowCounterClockwise, FileText, Folder, Trash } from "@phosphor-icons/react";
 import { trashedItems, useFiles } from "@/lib/files";
 
 /** The Trash window: everything deleted from the desktop, with Restore and
@@ -45,7 +45,7 @@ export default function TrashApp() {
                 className="flex items-center gap-3 rounded-lg border border-white/[0.05] bg-white/[0.03] px-3 py-2"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-md bg-white/[0.06] text-white/60">
-                  {it.kind === "folder" ? "📁" : "📄"}
+                  {it.kind === "folder" ? <Folder size={16} aria-hidden /> : <FileText size={16} aria-hidden />}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13px] text-white/85">{it.name}</span>

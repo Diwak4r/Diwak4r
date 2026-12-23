@@ -5,8 +5,89 @@
     <link>https://www.diwakaryadav.com.np/blog/</link>
     <description>What I learn from testing AI tools and building with them.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 30 Oct 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.diwakaryadav.com.np/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>AI Art Gets Good When You Sweat the Details</title>
+      <link>https://www.diwakaryadav.com.np/blog/ai-art-details/</link>
+      <guid>https://www.diwakaryadav.com.np/blog/ai-art-details/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Five creative AI projects shared by Thariq, why small details make them work, and a simple way to push your own AI build past the first draft.</description>
+      <category>AI &amp; Creativity</category>
+    </item>
+
+    <item>
+      <title>When Building Gets Faster Than Planning</title>
+      <link>https://www.diwakaryadav.com.np/blog/software-singularity-notes/</link>
+      <guid>https://www.diwakaryadav.com.np/blog/software-singularity-notes/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Notes on Boris Cherny&apos;s software singularity essay: what he claims, where it is limited, and what faster building means for product testing.</description>
+      <category>Reading Notes</category>
+    </item>
+
+    <item>
+      <title>AI Agent or Simple Workflow? Choose the Right Tool</title>
+      <link>https://www.diwakaryadav.com.np/blog/ai-agent-vs-workflow/</link>
+      <guid>https://www.diwakaryadav.com.np/blog/ai-agent-vs-workflow/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Compare AI agents with fixed workflows and learn when each approach fits a real task.</description>
+      <category>AI &amp; Strategy</category>
+    </item>
+
+    <item>
+      <title>A Source Note on Math Prerequisites</title>
+      <link>https://www.diwakaryadav.com.np/blog/source-note-math-prerequisites/</link>
+      <guid>https://www.diwakaryadav.com.np/blog/source-note-math-prerequisites/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A credited summary of Lelouch&apos;s 2024 essay on math study and the role of prerequisite knowledge.</description>
+      <category>Reading Notes</category>
+    </item>
+
+    <item>
+      <title>Prompt Injection in AI Agents: Treat Tool Results as Untrusted</title>
+      <link>https://www.diwakaryadav.com.np/blog/prompt-injection-ai-agents/</link>
+      <guid>https://www.diwakaryadav.com.np/blog/prompt-injection-ai-agents/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Learn how prompt injection can reach an AI agent through web pages and tool results, plus practical ways to limit the effect.</description>
+      <category>AI &amp; Security</category>
+    </item>
+
+    <item>
+      <title>When Should an AI Agent Ask Before It Acts?</title>
+      <link>https://www.diwakaryadav.com.np/blog/human-approval-ai-agent/</link>
+      <guid>https://www.diwakaryadav.com.np/blog/human-approval-ai-agent/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A practical guide to human approval rules for AI agents that can send messages, edit records, spend money, or affect people.</description>
+      <category>AI &amp; Safety</category>
+    </item>
+
+    <item>
+      <title>Context Engineering for AI Agents: What to Include</title>
+      <link>https://www.diwakaryadav.com.np/blog/context-for-ai-agent/</link>
+      <guid>https://www.diwakaryadav.com.np/blog/context-for-ai-agent/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Learn how to choose instructions, task details, memory, tools, and retrieved facts for an AI agent&apos;s next step.</description>
+      <category>AI &amp; Agents</category>
+    </item>
+
+    <item>
+      <title>AI Agent Evaluation Beyond a Good Demo</title>
+      <link>https://www.diwakaryadav.com.np/blog/evaluate-ai-agent/</link>
+      <guid>https://www.diwakaryadav.com.np/blog/evaluate-ai-agent/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A practical guide to AI agent evaluation with repeatable tasks, edge cases, human review, and clear pass or fail rules.</description>
+      <category>AI &amp; QA</category>
+    </item>
+
+    <item>
+      <title>How to Prompt an AI Agent to Reach a Goal</title>
+      <link>https://www.diwakaryadav.com.np/blog/prompt-ai-agent-goal/</link>
+      <guid>https://www.diwakaryadav.com.np/blog/prompt-ai-agent-goal/</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Learn a practical way to prompt an AI agent with a clear goal, limits, context, tool rules, and a check for task completion.</description>
+      <category>AI &amp; Prompting</category>
+    </item>
 
     <item>
       <title>Your AI Coding Agent Needs a Leash: 3 Warnings From October 2026</title>
@@ -45,15 +126,6 @@
     </item>
 
     <item>
-      <title>10 Unconventional Simple Tool Ideas</title>
-      <link>https://www.diwakaryadav.com.np/blog/simple-tool-ideas/</link>
-      <guid>https://www.diwakaryadav.com.np/blog/simple-tool-ideas/</guid>
-      <pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>
-      <description>10 unconventional simple tool ideas that solve problems hiding in plain sight - from time awareness to self-knowledge.</description>
-      <category>Ideas &amp; Innovation</category>
-    </item>
-
-    <item>
       <title>AI Myths I Tested: 5 Claims, and 4 Were Flat-Out False</title>
       <link>https://www.diwakaryadav.com.np/blog/ai-myths-tested/</link>
       <guid>https://www.diwakaryadav.com.np/blog/ai-myths-tested/</guid>
@@ -68,11 +140,11 @@
       <guid>https://www.diwakaryadav.com.np/blog/building-in-public-kathmandu/</guid>
       <pubDate>Sat, 04 Jul 2026 00:00:00 GMT</pubDate>
       <description>A year-one retrospective on building and shipping AI projects in public from Kathmandu, with honest lessons on consistency, audience, and shipping ugly.</description>
-      <category>Builder's Log</category>
+      <category>Builder&apos;s Log</category>
     </item>
 
     <item>
-      <title>Prompt Engineering Is Dead. Here's What Replaced It</title>
+      <title>Prompt Engineering Is Dead. Here&apos;s What Replaced It</title>
       <link>https://www.diwakaryadav.com.np/blog/is-prompt-engineering-dead/</link>
       <guid>https://www.diwakaryadav.com.np/blog/is-prompt-engineering-dead/</guid>
       <pubDate>Fri, 26 Jun 2026 00:00:00 GMT</pubDate>
@@ -90,7 +162,7 @@
     </item>
 
     <item>
-      <title>AI Agents Are Quietly Breaking the Old 'App' Model</title>
+      <title>AI Agents Are Quietly Breaking the Old &apos;App&apos; Model</title>
       <link>https://www.diwakaryadav.com.np/blog/what-are-ai-agents/</link>
       <guid>https://www.diwakaryadav.com.np/blog/what-are-ai-agents/</guid>
       <pubDate>Wed, 10 Jun 2026 00:00:00 GMT</pubDate>
@@ -117,7 +189,7 @@
     </item>
 
     <item>
-      <title>I Tested 7 AI Coding Assistants So You Don't Have To</title>
+      <title>I Tested 7 AI Coding Assistants So You Don&apos;t Have To</title>
       <link>https://www.diwakaryadav.com.np/blog/best-ai-coding-assistants/</link>
       <guid>https://www.diwakaryadav.com.np/blog/best-ai-coding-assistants/</guid>
       <pubDate>Mon, 18 May 2026 00:00:00 GMT</pubDate>
@@ -141,6 +213,15 @@
       <pubDate>Fri, 13 Feb 2026 00:00:00 GMT</pubDate>
       <description>A practical list of free AI tools, LLMs, and agent platforms in 2026, including chatbots, OCR tools, research agents, and workflow assistants.</description>
       <category>AI &amp; Tools</category>
+    </item>
+
+    <item>
+      <title>10 Unconventional Simple Tool Ideas</title>
+      <link>https://www.diwakaryadav.com.np/blog/simple-tool-ideas/</link>
+      <guid>https://www.diwakaryadav.com.np/blog/simple-tool-ideas/</guid>
+      <pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>
+      <description>10 unconventional simple tool ideas that solve problems hiding in plain sight - from time awareness to self-knowledge.</description>
+      <category>Ideas &amp; Innovation</category>
     </item>
 
     <item>

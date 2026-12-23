@@ -59,8 +59,6 @@ export function LoginScreen({ onDone }: { onDone: () => void }) {
   }, []);
 
   const enter = () => {
-    const desktopPointer = window.matchMedia("(pointer: fine)").matches;
-    if (desktopPointer) document.documentElement.requestFullscreen?.().catch(() => {});
     onDone();
   };
 

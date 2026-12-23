@@ -11,6 +11,7 @@ import {
 import { profile, socials } from "@/lib/content";
 import { openLink } from "@/lib/system";
 import { CONTACT_EMAIL, MESSAGE_MAX, getTurnstileToken, postMessage } from "@/lib/contact";
+import { EMAIL_RE } from "@/lib/subscribe";
 
 const socialIcons = {
   GitHub: GithubLogo,
@@ -38,7 +39,33 @@ export default function ContactApp() {
     event.preventDefault();
     if (busy || !checkRef.current) return;
     const data = new FormData(event.currentTarget);
-    const field = (key: string) => String(data.get(key) ?? "");
+    const field = (key: string) => String(data.get(key) ?? "").trim();
+
+    const name = field("name");
+    const email = field("email");
+    const purpose = field("purpose");
+    const subject = field("subject");
+    const message = field("message");
+    const website = String(data.get("website") ?? "");
+
+    if (name.length < 2) {
+      return setStatus({ text: "Please enter your name (at least 2 characters).", error: true });
+    }
+    if (!EMAIL_RE.test(email)) {
+      return setStatus({ text: "Please enter a valid email address.", error: true });
+    }
+    if (!purpose) {
+      return setStatus({ text: "Please select a purpose.", error: true });
+    }
+    if (subject.length < 2) {
+      return setStatus({ text: "Please enter a subject (at least 2 characters).", error: true });
+    }
+    if (message.length < 10) {
+      return setStatus({ text: "Please write a message (at least 10 characters).", error: true });
+    }
+    if (message.length > MESSAGE_MAX) {
+      return setStatus({ text: `Message must be ${MESSAGE_MAX} characters or fewer.`, error: true });
+    }
 
     setBusy(true);
     setStatus({ text: "Checking that you are human.", error: false });
@@ -47,15 +74,15 @@ export default function ContactApp() {
       setStatus({ text: "Sending.", error: false });
       const result = await postMessage({
         source: "os-contact",
-        name: field("name"),
-        email: field("email"),
-        purpose: field("purpose"),
-        subject: field("subject"),
-        message: field("message"),
-        website: field("website"),
+        name,
+        email,
+        purpose,
+        subject,
+        message,
+        website,
         turnstile,
       });
-      if (result === "ok") return setDoneName(field("name").trim());
+      if (result === "ok") return setDoneName(name);
       setStatus({
         text:
           result === "rate_limited"
@@ -79,7 +106,7 @@ export default function ContactApp() {
   }
 
   return (
-    <form onSubmit={submit} className="flex min-h-full flex-col">
+    <form onSubmit={submit} noValidate className="flex min-h-full flex-col">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       <div className="divide-y divide-white/[0.07] px-5 pt-1.5">
@@ -99,6 +126,8 @@ export default function ContactApp() {
             name="name"
             type="text"
             required
+            minLength={2}
+            maxLength={100}
             placeholder="Your name"
             className={fieldInput}
           />
@@ -148,6 +177,8 @@ export default function ContactApp() {
             name="subject"
             type="text"
             required
+            minLength={2}
+            maxLength={150}
             placeholder="What is this about?"
             className={fieldInput}
           />
@@ -161,6 +192,7 @@ export default function ContactApp() {
         id="contact-message"
         name="message"
         required
+        minLength={10}
         maxLength={MESSAGE_MAX}
         placeholder="Write your message"
         className="min-h-[140px] flex-1 resize-none border-t border-white/[0.07] bg-transparent px-5 py-4 text-[13.5px] leading-relaxed text-white/90 outline-none placeholder:text-white/30"

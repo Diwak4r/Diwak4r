@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#FEFAE0"/>
   <rect x="0" y="0" width="1200" height="14" fill="#B87A5C"/>
-  <text x="80" y="120" font-size="120" font-family="Segoe UI, Arial, sans-serif">🤖</text>
+  <text x="80" y="104" font-size="32" font-weight="600" fill="#8F5A41" font-family="Segoe UI, Arial, sans-serif">AI &amp; Strategy</text>
 <text x="80" y="174" font-size="46" font-weight="700" fill="#2D3748" font-family="Segoe UI, Arial, sans-serif">AI Agents Are Quietly</text>
 <text x="80" y="250" font-size="46" font-weight="700" fill="#2D3748" font-family="Segoe UI, Arial, sans-serif">Breaking the Old 'App'</text>
 <text x="80" y="326" font-size="46" font-weight="700" fill="#2D3748" font-family="Segoe UI, Arial, sans-serif">Model</text>

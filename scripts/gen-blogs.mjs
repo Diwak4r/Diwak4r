@@ -1,14 +1,12 @@
 // Blog generator for diwakaryadav.com.np
 // Emits SEO-optimized blog HTML files + on-brand OG SVG cards.
-// Reuses the existing prompting-tips template scaffold.
 //
-// The published HTML in blog/<slug>/index.html is now the source of truth: those posts
-// were rewritten, fact-checked, and given images after this script first made them, so the
-// POSTS data below is out of date. This script only creates posts that do not exist yet.
-// To overwrite an existing post on purpose, run: node scripts/gen-blogs.mjs --force <slug>
-import { writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+// Published HTML in blog/<slug>/index.html is the source of truth and is never
+// clobbered unless `--force` (all) or `--force <slug>` is passed.
+// Extra post definitions can also be supplied additively via data/posts.json.
+import { writeFileSync, readFileSync, mkdirSync, existsSync, readdirSync, statSync } from "node:fs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { dirname, join, resolve } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -16,7 +14,7 @@ const BLOG_DIR = join(ROOT, "blog");
 const IMG_DIR = join(ROOT, "images");
 
 const SITE = "https://www.diwakaryadav.com.np";
-const MODIFIED = "2026-08-09";
+const DEFAULT_OG_IMAGE = `${SITE}/images/hero-800.webp`;
 
 // ---------------------------------------------------------------------------
 // Post data. Body HTML uses the site's existing article classes.
@@ -29,7 +27,6 @@ const POSTS = [
     subtitle: "The open vs closed debate is mostly noise. Here is how I decide, based on what I ship.",
     tag: "AI & Strategy",
     section: "AI & Strategy",
-    emoji: "🔓",
     date: "2026-05-10",
     readtime: "9 min read",
     keywords: ["open weight vs closed AI models", "open source LLM 2026", "Llama vs GPT", "when to use open models"],
@@ -102,7 +99,6 @@ const POSTS = [
     subtitle: "I gave the same ugly bug to seven assistants. Three nailed it. Two made it worse. Here is the scoreboard.",
     tag: "AI & Tools",
     section: "AI & Tools",
-    emoji: "💻",
     date: "2026-05-18",
     readtime: "11 min read",
     keywords: ["best AI coding assistant 2026", "Claude Code vs Cursor", "AI for coding", "which coding assistant"],
@@ -188,7 +184,6 @@ const POSTS = [
     subtitle: "You do not need a $3,000 graphics card. You need the right model and about ten minutes.",
     tag: "AI & Tutorials",
     section: "AI & Tutorials",
-    emoji: "💾",
     date: "2026-05-25",
     readtime: "8 min read",
     keywords: ["run LLM locally laptop", "local AI model no GPU", "Ollama tutorial", "private AI chatbot"],
@@ -266,7 +261,6 @@ const POSTS = [
     subtitle: "After half a year of living inside all three, the differences are smaller than the marketing and bigger than you think.",
     tag: "AI & Comparison",
     section: "AI & Comparison",
-    emoji: "⚖️",
     date: "2026-06-02",
     readtime: "10 min read",
     keywords: ["Claude vs ChatGPT vs Gemini", "best AI chatbot 2026", "which AI should I use"],
@@ -340,7 +334,6 @@ const POSTS = [
     subtitle: "We spent a decade building apps with buttons. Agents trade the buttons for goals. That changes everything.",
     tag: "AI & Strategy",
     section: "AI & Strategy",
-    emoji: "🤖",
     date: "2026-06-10",
     readtime: "7 min read",
     keywords: ["what are AI agents", "AI agent explained", "agents vs chatbots", "agentic AI 2026"],
@@ -423,7 +416,6 @@ const POSTS = [
     subtitle: "My whole daily AI workflow runs on free tiers. Here is the exact stack, and where the free line breaks.",
     tag: "AI & Tools",
     section: "AI & Tools",
-    emoji: "🆓",
     date: "2026-06-18",
     readtime: "8 min read",
     keywords: ["free AI tools for students", "free AI stack 2026", "AI tools that are actually free", "best free ChatGPT alternative"],
@@ -501,7 +493,6 @@ const POSTS = [
     subtitle: "The skill did not vanish. It grew up, got a new name, and moved one level up.",
     tag: "AI & Prompting",
     section: "AI & Prompting",
-    emoji: "🪦",
     date: "2026-06-26",
     readtime: "7 min read",
     keywords: ["is prompt engineering dead", "prompt engineering 2026", "context engineering", "AI skills to learn"],
@@ -577,7 +568,6 @@ const POSTS = [
     subtitle: "No Silicon Valley zip code, no funding, just a laptop and a habit of shipping. Here is what a year taught me.",
     tag: "Builder's Log",
     section: "Builder's Log",
-    emoji: "🏔️",
     date: "2026-07-04",
     readtime: "9 min read",
     keywords: ["building in public AI", "indie hacker Nepal", "ship AI projects", "build in public 2026"],
@@ -655,7 +645,6 @@ const POSTS = [
     subtitle: "I took five things people say about AI and actually ran them. The results were less flattering than the hype.",
     tag: "AI & Reality",
     section: "AI & Reality",
-    emoji: "🧪",
     date: "2026-07-20",
     readtime: "9 min read",
     keywords: ["AI myths debunked", "AI claims tested", "is AI smarter than humans", "AI hype vs reality"],
@@ -719,12 +708,30 @@ const POSTS = [
 ];
 
 // ---------------------------------------------------------------------------
+// Resolve raster OG image (never emit .svg in og:image / twitter:image).
+// ---------------------------------------------------------------------------
+export function resolveOgImage(p) {
+  if (p.image && !/\.svg($|\?)/i.test(p.image)) {
+    if (/^https?:\/\//i.test(p.image)) return p.image;
+    return `${SITE}${p.image.startsWith("/") ? "" : "/"}${p.image}`;
+  }
+  for (const ext of [".webp", ".png", ".jpg", ".jpeg"]) {
+    const candidate = join(IMG_DIR, "blog", `${p.slug}${ext}`);
+    if (existsSync(candidate)) {
+      return `${SITE}/images/blog/${p.slug}${ext}`;
+    }
+  }
+  return DEFAULT_OG_IMAGE;
+}
+
+// ---------------------------------------------------------------------------
 // Render one full blog HTML file from a post object.
 // ---------------------------------------------------------------------------
-function renderPost(p) {
+export function renderPost(p) {
   const url = `${SITE}/blog/${p.slug}/`;
-  const ogImage = `${SITE}/images/blog-${p.slug}.svg`;
-  const readNextHtml = p.readNext
+  const ogImage = resolveOgImage(p);
+  const modified = p.modified || p.date || new Date().toISOString().slice(0, 10);
+  const readNextHtml = (p.readNext || [])
     .map(
       (r) => `<div class="article-support-box">
     <p><strong>Read next.</strong> <a href="${r.url}" rel="next">${r.title}</a></p>
@@ -732,7 +739,9 @@ function renderPost(p) {
     )
     .join("\n");
 
-  const keywordsJson = JSON.stringify(p.keywords);
+  const keywords = Array.isArray(p.keywords) ? p.keywords : [];
+  const keywordsJson = JSON.stringify(keywords);
+  const primaryTag = keywords[0] || p.tag || "AI";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -740,6 +749,8 @@ function renderPost(p) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FEFAE0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -749,12 +760,14 @@ function renderPost(p) {
     <!-- Theme detection early to avoid color flash -->
     <script>
     (function () {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            document.documentElement.setAttribute('data-theme', savedTheme);
-        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-        }
+        try {
+            var savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light' || savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
     })();
     </script>
 
@@ -765,24 +778,10 @@ function renderPost(p) {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
     <!-- Performance: Preconnect to external resources -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Google Fonts loaded asynchronously to unblock first paint -->
-    <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap"
-            rel="stylesheet">
-    </noscript>
-
     <!-- Critical CSS: prevent invisible content, base layout -->
     <style>
         .fade-in { opacity: 1 !important; transform: none !important; }
-        .fade-in.js-enabled { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
-        .fade-in.js-enabled.visible { opacity: 1; transform: translateY(0); }
-        body { font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-optical-sizing: auto; margin: 0; }
+        body { font-family: "Google Sans Flex", "Google Sans Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-optical-sizing: auto; margin: 0; }
         .header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(254, 250, 224, 0.95); backdrop-filter: blur(10px); }
         .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
         .section { padding: 5rem 0; }
@@ -792,9 +791,8 @@ function renderPost(p) {
     <link rel="alternate" type="application/rss+xml" title="Diwakar Ray Yadav Blog RSS Feed"
         href="${SITE}/feed.xml">
 
-    <!-- Main CSS (loaded asynchronously) -->
-    <link rel="stylesheet" href="../../css/style.70264e79.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="../../css/style.70264e79.css"></noscript>
+    <!-- Main CSS (direct link to avoid CLS on load) -->
+    <link rel="stylesheet" href="../../css/style.70264e79.css">
 
     <!-- SEO & Open Graph -->
     <meta name="author" content="Diwakar Ray Yadav">
@@ -806,10 +804,10 @@ function renderPost(p) {
     <meta property="og:image" content="${ogImage}">
     <meta property="og:image:alt" content="${p.title}">
     <meta property="article:published_time" content="${p.date}">
-    <meta property="article:modified_time" content="${MODIFIED}">
+    <meta property="article:modified_time" content="${modified}">
     <meta property="article:author" content="Diwakar Ray Yadav">
     <meta property="article:section" content="${p.section}">
-    <meta property="article:tag" content="${p.keywords[0]}">
+    <meta property="article:tag" content="${primaryTag}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${p.title}">
     <meta name="twitter:description" content="${p.description}">
@@ -823,9 +821,10 @@ function renderPost(p) {
             "alternativeHeadline": ${JSON.stringify(p.subtitle)},
             "description": ${JSON.stringify(p.description)},
             "image": [${JSON.stringify(ogImage)}],
+            "url": ${JSON.stringify(url)},
             "mainEntityOfPage": { "@type": "WebPage", "@id": ${JSON.stringify(url)} },
             "datePublished": ${JSON.stringify(p.date)},
-            "dateModified": ${JSON.stringify(MODIFIED)},
+            "dateModified": ${JSON.stringify(modified)},
             "inLanguage": "en",
             "isAccessibleForFree": true,
             "articleSection": ${JSON.stringify(p.section)},
@@ -868,7 +867,7 @@ function renderPost(p) {
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="header">
         <div class="container">
-            <nav class="nav">
+            <nav class="nav" aria-label="Primary">
                 <a href="/" class="logo font-display">Diwakar</a>
                 <ul class="nav-links">
                     <li><a href="/" class="nav-link">Home</a></li>
@@ -876,18 +875,18 @@ function renderPost(p) {
                     <li><a href="/about/" class="nav-link">About</a></li>
                     <li><a href="/blog/" class="nav-link active">Blog</a></li>
                     <li><a href="/contact/" class="nav-link">Contact</a></li>
-                    <li><a href="https://www.os.diwakaryadav.com.np/" class="nav-link" target="_blank" rel="noopener">OS ↗</a></li>
+                    <li><a href="https://www.os.diwakaryadav.com.np/" class="nav-link" target="_blank" rel="noopener noreferrer">OS ↗</a></li>
                 </ul>
                 <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
                     <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
                     <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 </button>
-                <button class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+                <button class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false"><span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span></button>
             </nav>
         </div>
     </header>
 
-    <section class="section" id="main-content" role="region" aria-label="Blog article">
+    <main class="section" id="main-content">
         <div class="container">
             <article class="blog-article fade-in" role="article" itemscope itemtype="https://schema.org/BlogPosting">
                 <a href="/blog/" class="blog-back-link" aria-label="Return to blog listing">← Back to Blog</a>
@@ -897,25 +896,38 @@ function renderPost(p) {
                     <h1 class="blog-article-title font-display">${p.title}</h1>
                     <p class="blog-article-subtitle">${p.subtitle}</p>
                     <div class="blog-article-meta">
-                        <span>📅 ${p.dateHuman || p.date}</span>
-                        <span>⏱️ ${p.readtime}</span>
-                        <span>✍️ Diwakar Ray Yadav</span>
+                        <span>${p.dateHuman || p.date}</span>
+                        <span>${p.readtime}</span>
+                        <span>Diwakar Ray Yadav</span>
                     </div>
                 </div>
 
                 <div class="blog-article-content">
 ${p.body}
                     <div class="article-support-box">
-                        <p><strong>About the author.</strong> Diwakar Ray Yadav writes about AI tools, prompt engineering, and automation from hands-on experiments in Kathmandu. <a href="/about/" rel="author">Read more about Diwakar</a>.</p>
+                        <p><strong>About the author.</strong> Diwakar Ray Yadav works at Springbase AI as a Product Experience QA, product tester, and alpha tester. He writes about AI tools and agent workflows from hands-on work in Kathmandu. <a href="/about/" rel="author">Read more about Diwakar</a>.</p>
                     </div>
 ${readNextHtml}
                 </div>
             </article>
         </div>
-    </section>
+    </main>
 
     <footer class="footer">
         <div class="container">
+            <nav class="footer-links" aria-label="Footer">
+                <a href="/">Home</a>
+                <a href="/projects/">Projects</a>
+                <a href="/about/">About</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+                <a href="/feed.xml">RSS</a>
+                <a href="/llms.txt">llms.txt</a>
+                <a href="/privacy/">Privacy</a>
+                <a href="https://github.com/Diwak4r" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://x.com/Norwakar" target="_blank" rel="noopener noreferrer">X</a>
+                <a href="https://www.linkedin.com/in/diwak4r/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </nav>
             <p>&copy; 2026 Diwakar Ray Yadav. All rights reserved.</p>
         </div>
     </footer>
@@ -931,7 +943,7 @@ ${readNextHtml}
 }
 
 // ---------------------------------------------------------------------------
-// Simple SVG OG card: on-brand warm palette, emoji, wrapped title.
+// Simple SVG OG card: on-brand warm palette, topic, wrapped title.
 // ---------------------------------------------------------------------------
 function wrapTitle(title) {
   const words = title.split(" ");
@@ -964,7 +976,7 @@ function renderOg(p) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#FEFAE0"/>
   <rect x="0" y="0" width="1200" height="14" fill="#B87A5C"/>
-  <text x="80" y="120" font-size="120" font-family="Segoe UI, Arial, sans-serif">${p.emoji}</text>
+  <text x="80" y="104" font-size="32" font-weight="600" fill="#8F5A41" font-family="Segoe UI, Arial, sans-serif">${escapeXml(p.tag)}</text>
 ${tspans}
   <text x="80" y="560" font-size="30" fill="#A98467" font-family="Segoe UI, Arial, sans-serif">Diwakar Ray Yadav · AI, hands-on</text>
 </svg>
@@ -972,31 +984,79 @@ ${tspans}
 }
 
 function escapeXml(s) {
-  return s
+  return String(s || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
 
-// ---------------------------------------------------------------------------
-// Emit
-// ---------------------------------------------------------------------------
-mkdirSync(IMG_DIR, { recursive: true });
-const forceIdx = process.argv.indexOf("--force");
-const forced = new Set(forceIdx > -1 ? process.argv.slice(forceIdx + 1) : []);
-let count = 0;
-for (const p of POSTS) {
-  const dir = join(BLOG_DIR, p.slug);
-  const page = join(dir, "index.html");
-  if (existsSync(page) && !forced.has(p.slug)) {
-    console.log(`skip blog/${p.slug}/ (already published; use --force ${p.slug} to overwrite)`);
-    continue;
+// Load additive posts from data/posts.json if present without overriding built-in POSTS
+export function loadAllPosts() {
+  const extraPath = join(ROOT, "data", "posts.json");
+  const bySlug = new Map(POSTS.map((p) => [p.slug, p]));
+  if (existsSync(extraPath)) {
+    try {
+      const extra = JSON.parse(readFileSync(extraPath, "utf8"));
+      const list = Array.isArray(extra) ? extra : extra?.posts;
+      if (Array.isArray(list)) {
+        for (const p of list) {
+          if (p?.slug && !bySlug.has(p.slug)) bySlug.set(p.slug, p);
+        }
+      }
+    } catch {}
   }
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(page, renderPost(p), "utf8");
-  writeFileSync(join(IMG_DIR, `blog-${p.slug}.svg`), renderOg(p), "utf8");
-  count++;
-  console.log(`wrote blog/${p.slug}/index.html + images/blog-${p.slug}.svg`);
+  return [...bySlug.values()];
 }
-console.log(`DONE: ${count} posts generated`);
+
+// Discover live published slugs under blog/<slug>/index.html
+export function discoverLiveSlugs() {
+  if (!existsSync(BLOG_DIR)) return [];
+  return readdirSync(BLOG_DIR)
+    .filter((d) => statSync(join(BLOG_DIR, d)).isDirectory() && existsSync(join(BLOG_DIR, d, "index.html")))
+    .sort();
+}
+
+export { POSTS };
+
+// ---------------------------------------------------------------------------
+// Emit (additive by default; never clobbers live posts unless --force)
+// ---------------------------------------------------------------------------
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+if (isMain) {
+  const args = process.argv.slice(2);
+  const checkOnly = args.includes("--check");
+  const forceIdx = args.indexOf("--force");
+  const forceArgs = forceIdx > -1 ? args.slice(forceIdx + 1).filter((a) => !a.startsWith("--")) : [];
+  const forceAll = forceIdx > -1 && forceArgs.length === 0;
+  const forced = new Set(forceArgs);
+
+  const allPosts = loadAllPosts();
+  const liveSlugs = discoverLiveSlugs();
+
+  if (checkOnly) {
+    const inGenerator = new Set(allPosts.map((p) => p.slug));
+    const liveOnly = liveSlugs.filter((s) => !inGenerator.has(s));
+    console.log(`Live posts: ${liveSlugs.length}, Generator entries: ${allPosts.length}, Live-only (preserved): ${liveOnly.length}`);
+    if (liveOnly.length) console.log(`Live-only slugs: ${liveOnly.join(", ")}`);
+    process.exit(0);
+  }
+
+  mkdirSync(IMG_DIR, { recursive: true });
+  let count = 0;
+  for (const p of allPosts) {
+    const dir = join(BLOG_DIR, p.slug);
+    const page = join(dir, "index.html");
+    const shouldForce = forceAll || forced.has(p.slug);
+    if (existsSync(page) && !shouldForce) {
+      console.log(`skip blog/${p.slug}/ (already published; use --force ${p.slug} to overwrite)`);
+      continue;
+    }
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(page, renderPost(p), "utf8");
+    writeFileSync(join(IMG_DIR, `blog-${p.slug}.svg`), renderOg(p), "utf8");
+    count++;
+    console.log(`wrote blog/${p.slug}/index.html + images/blog-${p.slug}.svg`);
+  }
+  console.log(`DONE: ${count} posts generated (${liveSlugs.length} live posts preserved)`);
+}

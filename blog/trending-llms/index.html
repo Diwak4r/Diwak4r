@@ -3,6 +3,7 @@
 
 <head>
  <meta charset="UTF-8">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://subscribe.diwakaryadav.com.np https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FEFAE0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
@@ -30,18 +31,6 @@
  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
- <!-- Preconnect to external resources -->
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
- <!-- Google Fonts loaded asynchronously to unblock first paint -->
- <link rel="preload" as="style"
- href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap"
- onload="this.onload=null;this.rel='stylesheet'">
- <noscript>
- <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap"
- rel="stylesheet">
- </noscript>
  <link rel="alternate" type="application/rss+xml" title="Diwakar Ray Yadav Blog RSS Feed"
  href="https://www.diwakaryadav.com.np/feed.xml">
 
@@ -54,7 +43,7 @@
  --text-secondary: #4A5568;
  --text-muted: #718096;
  --accent-primary: #B87A5C;
- --accent-secondary: #A98467;
+ --accent-secondary: #8F5A41;
  --border-light: #E2E8F0;
  --card-bg: #FFFFFF;
  --header-bg: rgba(254, 250, 224, 0.95);
@@ -74,7 +63,7 @@
  --text-secondary: #CBD5E1;
  --text-muted: #94A3B8;
  --accent-primary: #FB923C;
- --accent-secondary: #F97316;
+ --accent-secondary: #FDBA74;
  --border-light: #2D2D2D;
  --card-bg: #1E1E1E;
  --header-bg: rgba(18, 18, 18, 0.95);
@@ -93,7 +82,7 @@
      --text-secondary: #CBD5E1;
      --text-muted: #94A3B8;
      --accent-primary: #FB923C;
-     --accent-secondary: #F97316;
+     --accent-secondary: #FDBA74;
      --border-light: #2D2D2D;
      --card-bg: #1E1E1E;
      --header-bg: rgba(18, 18, 18, 0.95);
@@ -105,14 +94,14 @@
  * { margin: 0; padding: 0; box-sizing: border-box; }
 
  body {
- font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+ font-family: "Google Sans Flex", "Google Sans Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
  font-optical-sizing: auto;
  background-color: var(--bg-primary);
  color: var(--text-primary);
  line-height: 1.65;
  }
 
- .font-display { font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; }
+ .font-display { font-family: "Google Sans Flex", "Google Sans Fallback", -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; }
 
  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
  .section { padding: 5rem 0; }
@@ -158,8 +147,8 @@
  </style>
 
  <!-- Main CSS (loaded asynchronously) -->
- <link rel="stylesheet" href="../../css/style.70264e79.css">
- <noscript><link rel="stylesheet" href="../../css/style.70264e79.css"></noscript>
+ <link rel="stylesheet" href="../../css/style.70264e79.css?v=20261223i">
+ <noscript><link rel="stylesheet" href="../../css/style.70264e79.css?v=20261223i"></noscript>
 
  <!-- SEO & Open Graph -->
  <meta name="author" content="Diwakar Ray Yadav">
@@ -170,7 +159,7 @@
  content="A practical list of free AI tools and agent platforms with generous free tiers, reviewed for 2026.">
  <meta property="og:type" content="article">
  <meta property="og:url" content="https://www.diwakaryadav.com.np/blog/trending-llms/">
- <meta property="og:image" content="https://i.pinimg.com/originals/2c/52/5f/2c525f08e83bb1a1989df8fd69ecf5f8.jpg">
+ <meta property="og:image" content="https://www.diwakaryadav.com.np/images/hero-800.webp">
  <meta property="og:image:alt" content="Best free AI tools, LLMs, and agent platforms in 2026">
  <meta property="article:published_time" content="2026-02-13">
  <meta property="article:modified_time" content="2026-10-30">
@@ -184,7 +173,7 @@
  <meta name="twitter:title" content="Best Free AI Tools, LLMs, and Agent Platforms in 2026">
  <meta name="twitter:description"
  content="A practical list of free AI tools and agent platforms with generous free tiers, reviewed for 2026.">
- <meta name="twitter:image" content="https://i.pinimg.com/originals/2c/52/5f/2c525f08e83bb1a1989df8fd69ecf5f8.jpg">
+ <meta name="twitter:image" content="https://www.diwakaryadav.com.np/images/hero-800.webp">
 
  <script type="application/ld+json">
  {
@@ -193,7 +182,7 @@
  "headline": "Best Free AI Tools, LLMs, and Agent Platforms in 2026",
  "description": "A practical list of free AI tools, LLMs, and agent platforms in 2026, including chatbots, OCR tools, research agents, and workflow assistants.",
  "image": [
- "https://i.pinimg.com/originals/2c/52/5f/2c525f08e83bb1a1989df8fd69ecf5f8.jpg"
+ "https://www.diwakaryadav.com.np/images/hero-800.webp"
  ],
  "mainEntityOfPage": {
  "@type": "WebPage",
@@ -227,7 +216,7 @@
 
  <!-- Favicon -->
  <link rel="icon"
- href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">
+ href="/favicon.ico">
 
  <style>
  .blog-article {
@@ -257,8 +246,7 @@
 
  .blog-article-tag {
  display: inline-block;
- background: var(--accent-primary);
- color: white;
+ background: var(--btn-primary-bg); color: var(--btn-primary-fg);
  padding: 0.25rem 0.75rem;
  border-radius: 20px;
  font-size: 0.8rem;
@@ -484,50 +472,47 @@
  }
  }
  </style>
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(xml|txt|json)"}}]},"eagerness":"moderate"}]}</script>
 </head>
 
 <body>
  <a href="#main-content" class="skip-link">Skip to main content</a>
  <!-- Header -->
  <header class="header">
- <div class="container">
- <nav class="nav">
- <a href="/" class="logo font-display">Diwakar</a>
- <ul class="nav-links">
- <li><a href="/" class="nav-link">Home</a></li>
- <li><a href="/projects/" class="nav-link">Projects</a></li>
- <li><a href="/about/" class="nav-link">About</a></li>
- <li><a href="/blog/" class="nav-link active">Blog</a></li>
- <li><a href="/contact/" class="nav-link">Contact</a></li>
- <li><a href="https://www.os.diwakaryadav.com.np/" class="nav-link" target="_blank" rel="noopener">OS ↗</a></li>
- </ul>
- <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
- <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
- fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
- stroke-linejoin="round">
- <circle cx="12" cy="12" r="5"></circle>
- <line x1="12" y1="1" x2="12" y2="3"></line>
- <line x1="12" y1="21" x2="12" y2="23"></line>
- <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
- <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
- <line x1="1" y1="12" x2="3" y2="12"></line>
- <line x1="21" y1="12" x2="23" y2="12"></line>
- <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
- <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
- </svg>
- <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
- fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
- stroke-linejoin="round">
- <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
- </svg>
- </button>
- <button class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
- </nav>
- </div>
- </header>
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo font-display">Diwakar</a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/projects/" class="nav-link">Projects</a></li>
+                    <li><a href="/about/" class="nav-link">About</a></li>
+                    <li><a href="/blog/" class="nav-link active" aria-current="page">Blog</a></li>
+                    <li><a href="/contact/" class="nav-link">Contact</a></li>
+                    <li><a href="https://www.os.diwakaryadav.com.np/" class="nav-link" target="_blank" rel="noopener noreferrer">OS ↗</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button id="cmdk-trigger" type="button" class="nav-search-btn" aria-label="Search site (Ctrl+K)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <span class="nav-search-label">Search</span>
+                        <kbd class="nav-kbd">Ctrl+K</kbd>
+                    </button>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
+                    <button class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+                        <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
 
  <!-- Blog Article -->
- <section class="section" id="main-content" role="region" aria-label="Blog article">
+ <main class="section" id="main-content" aria-label="Blog article">
  <div class="container">
  <article class="blog-article fade-in" role="article" itemscope itemtype="https://schema.org/BlogPosting">
  <a href="/blog/" class="blog-back-link" aria-label="Return to blog listing">← Back to Blog</a>
@@ -541,9 +526,9 @@
  <p class="freshness-note">Updated October 2026: model names now match the latest releases (Claude Sonnet 5.5, GPT-6, Gemini 3.8 Flash and Gemini 4 Argon, DeepSeek V4.1 Flash 1017, Grok 4.7, GLM-5.3). The Llama 4 card is now a Muse Spark card, because Meta AI runs on Muse Spark. The AI studios section was added in October 2026. Tool names, free plans, and limits move fast. Double-check the official
  site before you depend on any single feature.</p>
  <div class="blog-article-meta">
- <span>📅 February 2026</span>
- <span>⏱️ 5 min read</span>
- <span>✍️ Diwakar Ray Yadav</span>
+ <span>February 2026</span>
+ <span>5 min read</span>
+ <span>Diwakar Ray Yadav</span>
  </div>
  </div>
 
@@ -1019,21 +1004,61 @@
 </div>
 </article>
  </div>
- </section>
+ </main>
 
  <!-- Footer -->
  <footer class="footer">
- <div class="container">
- <p>&copy; 2026 Diwakar Ray Yadav. All rights reserved.</p>
- </div>
- </footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="/" class="footer-brand-name font-display">Diwakar Ray Yadav</a>
+                    <p class="footer-brand-desc">BIT student in Kathmandu. I work at Springbase AI as a Product Experience QA, product tester, and alpha tester. I build Nepal AI Gateway and test new AI models through real projects.</p>
+                </div>
+                <div>
+                    <h2 class="footer-col-title">Navigate</h2>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/projects/">Projects</a></li>
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/blog/">Blog</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-col-title">Resources</h2>
+                    <ul class="footer-links">
+                        <li><a href="/feed.xml">RSS Feed</a></li>
+                        <li><a href="/llms.txt">llms.txt</a></li>
+                        <li><a href="/privacy/">Privacy &amp; Cookies</a></li>
+                        <li><a href="https://www.os.diwakaryadav.com.np/" target="_blank" rel="noopener noreferrer">DiwakarOS ↗</a></li>
+                        <li><button type="button" data-open-search>Search (Ctrl+K)</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-col-title">Connect</h2>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/Diwak4r" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+                        <li><a href="https://www.linkedin.com/in/diwak4r/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+                        <li><a href="https://x.com/Norwakar" target="_blank" rel="noopener noreferrer">X (@Norwakar) ↗</a></li>
+                        <li><a href="https://www.instagram.com/diwak4r/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+                        <li><a href="mailto:Diwak4r.comp@gmail.com">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Diwakar Ray Yadav. All rights reserved.</p>
+                <div class="footer-meta">
+                    <button type="button" class="footer-action-link" data-back-to-top>Back to top ↑</button>
+                </div>
+            </div>
+        </div>
+    </footer>
 
  <!-- Main script with defer -->
- <script src="../../js/script.18984fdc.js" defer></script>
- <script src="../../js/consent.js?v=20261104b" defer></script>
+ <script src="../../js/script.18984fdc.js?v=20261223i" defer></script>
+ <script src="../../js/consent.js?v=20261203a" defer></script>
  <script src="../../js/landing.js?v=20261104d" defer></script>
- <script src="../../js/subscribe.js?v=20261104b" defer></script>
-    <!-- Cloudflare Web Analytics: replace CF_BEACON_TOKEN with your token from dash.cloudflare.com > Web Analytics > Add a site -->
+ <script src="../../js/subscribe.js?v=20261203a" defer></script>
 </body>
 
 </html>

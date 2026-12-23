@@ -271,6 +271,24 @@ const GRAIN_KEY = "dios-grain";
 const SOUNDS_KEY = "dios-sounds";
 const NIGHTSHIFT_KEY = "dios-nightshift";
 
+function readStorage(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Private mode or full storage: keep working in memory.
+  }
+}
+
+const clampNum = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
+
 interface SystemStore {
   tone: ToneId;
   /** Light chrome over dark apps, or full dark — the macOS appearance switch */
@@ -315,65 +333,77 @@ export const useSystem = create<SystemStore>((set) => ({
   nightShift: 0,
 
   setTone: (tone) => {
-    localStorage.setItem(TONE_KEY, tone);
+    writeStorage(TONE_KEY, tone);
     set({ tone });
   },
   setAppearance: (appearance) => {
-    localStorage.setItem(APPEARANCE_KEY, appearance);
+    writeStorage(APPEARANCE_KEY, appearance);
     set({ appearance });
   },
   setWallpaper: (wallpaper) => {
-    localStorage.setItem(WALLPAPER_KEY, wallpaper);
+    writeStorage(WALLPAPER_KEY, wallpaper);
     set({ wallpaper });
   },
   setWifi: (wifiOn) => set({ wifiOn }),
   setBrightness: (brightness) => {
-    localStorage.setItem(BRIGHTNESS_KEY, String(brightness));
-    set({ brightness });
+    const clean = clampNum(brightness, 0.3, 1);
+    writeStorage(BRIGHTNESS_KEY, String(clean));
+    set({ brightness: clean });
   },
   setDockSize: (dockSize) => {
-    localStorage.setItem(DOCK_SIZE_KEY, String(dockSize));
-    set({ dockSize });
+    const clean = clampNum(dockSize, 40, 64);
+    writeStorage(DOCK_SIZE_KEY, String(clean));
+    set({ dockSize: clean });
   },
   setDockMagnify: (dockMagnify) => {
-    localStorage.setItem(MAGNIFY_KEY, dockMagnify ? "1" : "0");
+    writeStorage(MAGNIFY_KEY, dockMagnify ? "1" : "0");
     set({ dockMagnify });
   },
   setTransparency: (transparency) => {
-    localStorage.setItem(TRANSPARENCY_KEY, transparency ? "1" : "0");
+    writeStorage(TRANSPARENCY_KEY, transparency ? "1" : "0");
     set({ transparency });
   },
   setGrain: (grain) => {
-    localStorage.setItem(GRAIN_KEY, grain ? "1" : "0");
+    writeStorage(GRAIN_KEY, grain ? "1" : "0");
     set({ grain });
   },
   setSounds: (sounds) => {
-    localStorage.setItem(SOUNDS_KEY, sounds ? "1" : "0");
+    writeStorage(SOUNDS_KEY, sounds ? "1" : "0");
     set({ sounds });
   },
   setNightShift: (nightShift) => {
-    localStorage.setItem(NIGHTSHIFT_KEY, String(nightShift));
-    set({ nightShift });
+    const clean = clampNum(nightShift, 0, 1);
+    writeStorage(NIGHTSHIFT_KEY, String(clean));
+    set({ nightShift: clean });
   },
   /** Restore persisted appearance after mount (client only). */
   hydrate: () => {
-    const tone = localStorage.getItem(TONE_KEY) as ToneId | null;
-    const appearance = localStorage.getItem(APPEARANCE_KEY);
-    const wallpaper = localStorage.getItem(WALLPAPER_KEY) as WallpaperId | null;
-    const brightness = localStorage.getItem(BRIGHTNESS_KEY);
-    const dockSize = localStorage.getItem(DOCK_SIZE_KEY);
-    const magnify = localStorage.getItem(MAGNIFY_KEY);
-    const transparency = localStorage.getItem(TRANSPARENCY_KEY);
-    const grain = localStorage.getItem(GRAIN_KEY);
+    const tone = readStorage(TONE_KEY) as ToneId | null;
+    const appearance = readStorage(APPEARANCE_KEY);
+    const wallpaper = readStorage(WALLPAPER_KEY) as WallpaperId | null;
+    const brightnessRaw = readStorage(BRIGHTNESS_KEY);
+    const dockSizeRaw = readStorage(DOCK_SIZE_KEY);
+    const magnify = readStorage(MAGNIFY_KEY);
+    const transparency = readStorage(TRANSPARENCY_KEY);
+    const grain = readStorage(GRAIN_KEY);
+    const sounds = readStorage(SOUNDS_KEY);
+    const nightShiftRaw = readStorage(NIGHTSHIFT_KEY);
+
+    const brightness = brightnessRaw !== null ? Number(brightnessRaw) : NaN;
+    const dockSize = dockSizeRaw !== null ? Number(dockSizeRaw) : NaN;
+    const nightShift = nightShiftRaw !== null ? Number(nightShiftRaw) : NaN;
+
     set({
       ...(tone && TONES.some((t) => t.id === tone) ? { tone } : {}),
       ...(appearance === "light" || appearance === "dark" ? { appearance } : {}),
       ...(wallpaper && WALLPAPERS.some((w) => w.id === wallpaper) ? { wallpaper } : {}),
-      ...(brightness !== null ? { brightness: Number(brightness) } : {}),
-      ...(dockSize !== null ? { dockSize: Number(dockSize) } : {}),
+      ...(Number.isFinite(brightness) ? { brightness: clampNum(brightness, 0.3, 1) } : {}),
+      ...(Number.isFinite(dockSize) ? { dockSize: clampNum(dockSize, 40, 64) } : {}),
       ...(magnify !== null ? { dockMagnify: magnify === "1" } : {}),
       ...(transparency !== null ? { transparency: transparency === "1" } : {}),
       ...(grain !== null ? { grain: grain === "1" } : {}),
+      ...(sounds !== null ? { sounds: sounds === "1" } : {}),
+      ...(Number.isFinite(nightShift) ? { nightShift: clampNum(nightShift, 0, 1) } : {}),
     });
   },
 }));
