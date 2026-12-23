@@ -1,5 +1,5 @@
 // Blog generator for diwakaryadav.com.np
-// Emits SEO-optimized blog HTML files + on-brand OG SVG cards.
+// Emits SEO-optimized blog HTML files.
 //
 // Published HTML in blog/<slug>/index.html is the source of truth and is never
 // clobbered unless `--force` (all) or `--force <slug>` is passed.
@@ -942,55 +942,6 @@ ${readNextHtml}
 `;
 }
 
-// ---------------------------------------------------------------------------
-// Simple SVG OG card: on-brand warm palette, topic, wrapped title.
-// ---------------------------------------------------------------------------
-function wrapTitle(title) {
-  const words = title.split(" ");
-  const lines = [];
-  let line = "";
-  for (const w of words) {
-    if ((line + " " + w).trim().length > 26) {
-      if (line) lines.push(line.trim());
-      line = w;
-    } else {
-      line = (line + " " + w).trim();
-    }
-  }
-  if (line) lines.push(line.trim());
-  return lines.slice(0, 4);
-}
-
-function renderOg(p) {
-  const lines = wrapTitle(p.title);
-  const startY = 250 - (lines.length - 1) * 38;
-  const tspans = lines
-    .map(
-      (l, i) =>
-        `<text x="80" y="${startY + i * 76}" font-size="46" font-weight="700" fill="#2D3748" font-family="Segoe UI, Arial, sans-serif">${escapeXml(
-          l
-        )}</text>`
-    )
-    .join("\n");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#FEFAE0"/>
-  <rect x="0" y="0" width="1200" height="14" fill="#B87A5C"/>
-  <text x="80" y="104" font-size="32" font-weight="600" fill="#8F5A41" font-family="Segoe UI, Arial, sans-serif">${escapeXml(p.tag)}</text>
-${tspans}
-  <text x="80" y="560" font-size="30" fill="#A98467" font-family="Segoe UI, Arial, sans-serif">Diwakar Ray Yadav · AI, hands-on</text>
-</svg>
-`;
-}
-
-function escapeXml(s) {
-  return String(s || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 // Load additive posts from data/posts.json if present without overriding built-in POSTS
 export function loadAllPosts() {
   const extraPath = join(ROOT, "data", "posts.json");
@@ -1042,7 +993,6 @@ if (isMain) {
     process.exit(0);
   }
 
-  mkdirSync(IMG_DIR, { recursive: true });
   let count = 0;
   for (const p of allPosts) {
     const dir = join(BLOG_DIR, p.slug);
@@ -1054,9 +1004,8 @@ if (isMain) {
     }
     mkdirSync(dir, { recursive: true });
     writeFileSync(page, renderPost(p), "utf8");
-    writeFileSync(join(IMG_DIR, `blog-${p.slug}.svg`), renderOg(p), "utf8");
     count++;
-    console.log(`wrote blog/${p.slug}/index.html + images/blog-${p.slug}.svg`);
+    console.log(`wrote blog/${p.slug}/index.html`);
   }
   console.log(`DONE: ${count} posts generated (${liveSlugs.length} live posts preserved)`);
 }
