@@ -9,17 +9,17 @@
 - **Main Portfolio**: https://www.diwakaryadav.com.np/
 - **DiwakarOS**: https://www.os.diwakaryadav.com.np/
 - **Nepal AI Gateway (Web Portal)**: https://ai.diwakaryadav.com.np/
-- **Nepal AI Gateway (V2 OpenAI-compatible API Base)**: https://api.diwakaryadav.com.np/v1 (exposes stealth model `diwakar`, 2M tokens/day, no international card required)
+- **Nepal AI Gateway (V2 OpenAI-compatible API Base)**: https://ai.diwakaryadav.com.np/v1 (exposes stealth model `diwakar`, 2M tokens/day, no international card required)
 - **GitHub**: https://github.com/Diwak4r
 - **X**: https://x.com/Norwakar
 
 ## Site Pages
 
-- [Diwakar Ray Yadav | AI Product Tester and Builder, Kathmandu](https://www.diwakaryadav.com.np/) (updated 2026-12-05): Diwakar Ray Yadav tests AI products at Springbase AI and builds with new models. Creator of Nepal AI Gateway, a free AI API for developers in Nepal.
-- [About](https://www.diwakaryadav.com.np/about/) (updated 2026-12-05): Diwakar Ray Yadav is a BIT student in Kathmandu who tests AI products at Springbase AI and built Nepal AI Gateway, a free AI API for developers in Nepal.
-- [Projects](https://www.diwakaryadav.com.np/projects/) (updated 2026-12-05): Projects by Diwakar Ray Yadav: Nepal AI Gateway, SystemCleaner Pro, File Organizer, and AI builds made while testing new models.
-- [AI Blog, Prompting Tips, and Free AI Tools](https://www.diwakaryadav.com.np/blog/) (updated 2026-12-05): AI blog by Diwakar Ray Yadav covering prompt engineering, free AI tools, agent platforms, and practical automation workflows.
-- [Contact](https://www.diwakaryadav.com.np/contact/) (updated 2026-12-05): Get in touch with Diwakar Ray Yadav for web development projects, collaborations, and AI opportunities.
+- [Diwakar Ray Yadav | AI Product Tester and Builder, Kathmandu](https://www.diwakaryadav.com.np/) (updated 2026-12-23): Diwakar Ray Yadav tests AI products at Springbase AI and builds with new models. Creator of Nepal AI Gateway, a free AI API for developers in Nepal.
+- [About](https://www.diwakaryadav.com.np/about/) (updated 2026-12-23): Diwakar Ray Yadav is a BIT student in Kathmandu who tests AI products at Springbase AI and built Nepal AI Gateway, a free AI API for developers in Nepal.
+- [Projects](https://www.diwakaryadav.com.np/projects/) (updated 2026-12-23): Projects by Diwakar Ray Yadav: Nepal AI Gateway, SystemCleaner Pro, File Organizer, and AI builds made while testing new models.
+- [AI Blog, Prompting Tips, and Free AI Tools](https://www.diwakaryadav.com.np/blog/) (updated 2026-12-23): AI blog by Diwakar Ray Yadav covering prompt engineering, free AI tools, agent platforms, and practical automation workflows.
+- [Contact](https://www.diwakaryadav.com.np/contact/) (updated 2026-12-23): Get in touch with Diwakar Ray Yadav for web development projects, collaborations, and AI opportunities.
 
 ## All Blog Posts (25)
 

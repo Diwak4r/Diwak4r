@@ -62,7 +62,7 @@ check("generated sitemap.xml, llms.txt, llms-full.txt, feed.xml have the API bas
   const { posts, sitemapXml, llmsTxt, llmsFullTxt, feedXml } = generateSeoFiles({ write: false });
   assert.ok(sitemapXml.includes("https://www.diwakaryadav.com.np/projects/"));
   assert.ok(llmsTxt.includes("https://www.diwakaryadav.com.np/llms-full.txt"));
-  assert.ok(llmsFullTxt.includes("https://api.diwakaryadav.com.np/v1"));
+  assert.ok(llmsFullTxt.includes("https://ai.diwakaryadav.com.np/v1"));
   assert.ok(!feedXml.includes("Invalid Date"));
   assert.equal((feedXml.match(/<item>/g) || []).length, 25);
   const idxSimple = posts.findIndex((p) => p.file.includes("simple-tool-ideas"));

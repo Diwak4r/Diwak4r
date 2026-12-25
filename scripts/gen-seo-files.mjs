@@ -131,7 +131,7 @@ export function generateSeoFiles({ rootDir = ROOT, write = true } = {}) {
 
 > BIT student in Kathmandu, Nepal. Product Experience QA, product tester, and alpha tester at Springbase AI. Tests AI products and new models by building with them and writes about AI tools, models, and agents in plain English.
 
-Diwakar started in office work (NEPSE share trading and IT support), moved into AI through The Mindsnack, and built Nepal AI Gateway, a free OpenAI-compatible AI API (portal: https://ai.diwakaryadav.com.np/, API base: https://api.diwakaryadav.com.np/v1) for developers in Nepal that needs no international card. He posts model tests and one-file Three.js builds on X as @Norwakar.
+Diwakar started in office work (NEPSE share trading and IT support), moved into AI through The Mindsnack, and built Nepal AI Gateway, a free OpenAI-compatible AI API (portal: https://ai.diwakaryadav.com.np/, API base: https://ai.diwakaryadav.com.np/v1) for developers in Nepal that needs no international card. He posts model tests and one-file Three.js builds on X as @Norwakar.
 
 ## Pages
 
@@ -143,7 +143,7 @@ ${posts.map(line).join("\n")}
 
 ## Projects and profiles
 
-- [Nepal AI Gateway](https://ai.diwakaryadav.com.np/): Web portal for a free OpenAI-compatible AI API for developers in Nepal (V2 API base: https://api.diwakaryadav.com.np/v1, no card needed).
+- [Nepal AI Gateway](https://ai.diwakaryadav.com.np/): Web portal for a free OpenAI-compatible AI API for developers in Nepal (V2 API base: https://ai.diwakaryadav.com.np/v1, no card needed).
 - [DiwakarOS](https://www.os.diwakaryadav.com.np/): The macOS-desktop version of this portfolio, running in the browser.
 - [GitHub](https://github.com/Diwak4r): Source code for his projects.
 - [X (@Norwakar)](https://x.com/Norwakar): AI model tests, builds, and news.
@@ -166,7 +166,7 @@ ${posts.map(line).join("\n")}
 - **Main Portfolio**: ${SITE}/
 - **DiwakarOS**: https://www.os.diwakaryadav.com.np/
 - **Nepal AI Gateway (Web Portal)**: https://ai.diwakaryadav.com.np/
-- **Nepal AI Gateway (V2 OpenAI-compatible API Base)**: https://api.diwakaryadav.com.np/v1 (exposes stealth model \`diwakar\`, 2M tokens/day, no international card required)
+- **Nepal AI Gateway (V2 OpenAI-compatible API Base)**: https://ai.diwakaryadav.com.np/v1 (exposes stealth model \`diwakar\`, 2M tokens/day, no international card required)
 - **GitHub**: https://github.com/Diwak4r
 - **X**: https://x.com/Norwakar
 
